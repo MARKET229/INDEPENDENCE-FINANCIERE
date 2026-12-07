@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b46">
-<title>INDÉPENDANCE FINANCIÈRE</title>
+<title>INDÉPENDANCE FINANCIÈRE — Formations et adhésion</title>
+<meta name="description" content="Plateforme de formations pratiques : créez votre compte, choisissez votre formule et progressez avec un parcours structuré.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102b46'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23e7b34c' font-family='Arial'%3EIF%3C/text%3E%3C/svg%3E">
 <style>
 :root{--navy:#102b46;--gold:#e7b34c;--ink:#182536;--muted:#64748b;--bg:#f4f7fb;--line:#e4eaf1;--green:#16794b;--red:#b42318;--shadow:0 18px 50px rgba(16,43,70,.09)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -72,9 +74,6 @@ a{color:inherit;text-decoration:none}
 .empty{padding:22px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:13px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:100;box-shadow:var(--shadow);max-width:92%;display:none}
 .toast.show{display:block}
-.debug{position:fixed;bottom:0;left:0;right:0;background:#1e293b;color:#f1f5f9;padding:10px 15px;font:12px/1.4 monospace;z-index:200;max-height:200px;overflow:auto;display:none}
-.debug.show{display:block}
-.debug .ok{color:#4ade80}.debug .err{color:#f87171}.debug .info{color:#60a5fa}
 table{border-collapse:collapse;width:100%;font-size:12px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
 th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
@@ -85,6 +84,20 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:800px){.grid3,.plans{grid-template-columns:1fr 1fr}.appShell{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.side button{white-space:nowrap;width:auto}}
 @media(max-width:540px){.grid3,.plans{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+.content{min-width:0}
+body.lock{overflow:hidden}
+html{scroll-behavior:smooth}
+:focus-visible{outline:3px solid #9cc2e6;outline-offset:2px}
+.navlinks{display:flex;gap:22px;margin-left:auto;margin-right:10px}
+.navlinks a{color:#46566a;font-weight:650;font-size:14px}.navlinks a:hover{color:var(--navy)}
+.hero{border-bottom:1px solid var(--line)}
+.hero h1 span{color:#9b6b17}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+.banner{background:#fff4d8;color:#6b4a00;border:1px solid #f0d88f;border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}
+.banner .btn{padding:7px 12px;font-size:13px}
+.plan{display:flex;flex-direction:column}.plan .btn{margin-top:auto!important}
+.card h3+p{line-height:1.6}
+@media(max-width:800px){.navlinks{display:none}.navactions{margin-left:auto}.nav .btn{padding:9px 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -92,9 +105,12 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 <!-- ================= HEADER ================= -->
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#"><span class="brandmark">IF</span><span>INDÉPENDANCE FINANCIÈRE<small>APPRENDRE • PRATIQUER • PROGRESSER</small></span></a>
+<nav class="navlinks" aria-label="Navigation"><a href="#formations">Formations</a><a href="#comment">Fonctionnement</a><a href="#offres">Formules</a></nav>
 <div class="navactions">
 <button class="btn soft" id="loginOpen">Connexion</button>
 <button class="btn primary" id="registerOpen">Créer un compte</button>
+<button class="btn primary hidden" id="spaceOpen">Mon espace</button>
+<button class="btn soft hidden" id="logoutNav">Déconnexion</button>
 </div>
 </div></header>
 
@@ -105,7 +121,7 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 <p style="color:#526174;font-size:17px;max-width:600px">Une plateforme pour apprendre, développer des compétences pratiques et avancer avec un parcours structuré.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
 <button class="btn primary" id="heroRegister">Créer mon compte</button>
-<button class="btn soft" id="debugToggle">🐛 Debug</button>
+<a class="btn soft" href="#formations">Voir les formations</a>
 </div>
 </div></section>
 
@@ -114,6 +130,15 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 <h2>Formations</h2>
 <div id="publicCourses" class="grid3"><div class="empty">Chargement…</div></div>
 </div></section>
+
+<!-- ================= FONCTIONNEMENT ================= -->
+<section class="section" id="comment"><div class="wrap">
+<h2>Comment ça marche</h2>
+<div class="grid3">
+<div class="card"><span class="num">1</span><h3>Créez votre compte</h3><p>Inscrivez-vous avec votre adresse e-mail et confirmez-la grâce au lien reçu.</p></div>
+<div class="card"><span class="num">2</span><h3>Choisissez une formule</h3><p>Réglez le montant via SasPay depuis le lien associé à la formule.</p></div>
+<div class="card"><span class="num">3</span><h3>Envoyez votre preuve</h3><p>Joignez votre reçu : votre adhésion est activée après vérification.</p></div>
+</div></div></section>
 
 <!-- ================= OFFRES ================= -->
 <section class="section" style="background:#edf2f7" id="offres"><div class="wrap">
@@ -128,13 +153,13 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 </div></footer>
 
 <!-- ================= MODAL AUTH ================= -->
-<div class="modal" id="authModal"><div class="dialog">
-<div class="dialogHead"><h2 id="authTitle">Bienvenue</h2><button class="x" data-close="authModal">×</button></div>
+<div class="modal" id="authModal"><div role="dialog" aria-modal="true" class="dialog">
+<div class="dialogHead"><h2 id="authTitle">Bienvenue</h2><button class="x" aria-label="Fermer" data-close="authModal">×</button></div>
 <div class="tabs"><button id="loginTab" class="active">Connexion</button><button id="signupTab">Créer un compte</button></div>
 <form id="authForm">
-<div class="field hidden" id="nameField"><label>Nom complet</label><input id="displayName" maxlength="80" placeholder="Votre nom"></div>
-<div class="field"><label>Adresse e-mail</label><input id="email" type="email" required></div>
-<div class="field"><label>Mot de passe</label><input id="password" type="password" required minlength="8"></div>
+<div class="field hidden" id="nameField"><label for="displayName">Nom complet</label><input id="displayName" maxlength="80" placeholder="Votre nom" autocomplete="name"></div>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" required autocomplete="current-password"></div>
 <button class="btn primary" style="width:100%" id="authSubmit">Se connecter</button>
 <button class="btn soft" type="button" id="forgotBtn" style="width:100%;margin-top:8px">Mot de passe oublié ?</button>
 <div id="authMessage"></div>
@@ -142,8 +167,8 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 </div></div>
 
 <!-- ================= MODAL APP ================= -->
-<div class="modal" id="appModal"><div class="dialog wide">
-<div class="dialogHead"><div><div class="eyebrow">Espace sécurisé</div><h2 id="appTitle">Mon espace</h2></div><button class="x" data-close="appModal">×</button></div>
+<div class="modal" id="appModal"><div role="dialog" aria-modal="true" class="dialog wide">
+<div class="dialogHead"><div><div class="eyebrow">Espace sécurisé</div><h2 id="appTitle">Mon espace</h2></div><button class="x" aria-label="Fermer" data-close="appModal">×</button></div>
 <div class="appShell">
 <aside class="side" id="sideNav">
 <button data-view="overview" class="active">Vue d'ensemble</button>
@@ -156,6 +181,7 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 <div class="content">
 <div id="view-overview">
 <div class="dashHead"><div><h2 id="welcomeName">Bienvenue</h2><small id="welcomeEmail" style="color:var(--muted)"></small></div><span id="memberStatus" class="status pending">Inactif</span></div>
+<div class="banner hidden" id="verifyBanner"><span>Votre adresse e-mail n'est pas encore vérifiée.</span><button class="btn soft" type="button" id="resendVerif">Renvoyer le lien</button><button class="btn soft" type="button" id="checkVerif">J'ai vérifié</button></div>
 <div class="kpis">
 <div class="kpi"><span>Statut</span><b id="kpiStatus">—</b></div>
 <div class="kpi"><span>Formations</span><b id="kpiCourses">0</b></div>
@@ -173,9 +199,8 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 </div></div>
 <div id="view-admin" class="hidden"><div class="dashHead"><h2>Administration</h2><span class="status active">Admin</span></div>
 <div class="card"><h3>Configuration des offres</h3>
-<div class="field"><label>Frais (FCFA)</label><input id="cfgFee" type="number" min="0"></div>
-<div class="field"><label>Durée (jours)</label><input id="cfgDuration" type="number" min="1"></div>
 <div id="adminPlans"></div>
+<button class="btn soft" id="addPlan" type="button" style="margin:6px 8px 10px 0">+ Ajouter une formule</button>
 <button class="btn primary" id="saveSettings">Enregistrer</button>
 <div id="settingsMessage"></div>
 </div>
@@ -192,8 +217,8 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 </div></div></div></div>
 
 <!-- ================= MODAL PREUVE ================= -->
-<div class="modal" id="proofModal"><div class="dialog">
-<div class="dialogHead"><h2>Preuve de paiement</h2><button class="x" data-close="proofModal">×</button></div>
+<div class="modal" id="proofModal"><div role="dialog" aria-modal="true" class="dialog">
+<div class="dialogHead"><h2>Preuve de paiement</h2><button class="x" aria-label="Fermer" data-close="proofModal">×</button></div>
 <p id="proofPlanInfo" style="color:var(--muted);font-size:13px"></p>
 <form id="proofForm">
 <input type="hidden" id="proofPlanId">
@@ -207,8 +232,12 @@ th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
 </form>
 </div></div>
 
-<div class="toast" id="toast"></div>
-<div class="debug" id="debug"></div>
+<div class="modal" id="proofViewModal"><div role="dialog" aria-modal="true" class="dialog">
+<div class="dialogHead"><h2>Preuve de paiement</h2><button class="x" aria-label="Fermer" data-close="proofViewModal">×</button></div>
+<img id="proofViewImg" alt="Preuve de paiement" style="max-width:100%;margin-top:14px;border-radius:10px">
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ============================================================
      FIREBASE SDK — UMD (fonctionne partout, y compris file://)
@@ -234,32 +263,16 @@ const ADMIN_EMAIL = "franckadre7@gmail.com";
 /* ============================================================
    2. LOGGER / DEBUG
    ============================================================ */
-const DEBUG_LOG = [];
-function log(type, msg){
-  const t = new Date().toLocaleTimeString();
-  const line = `[${t}] [${type}] ${msg}`;
-  DEBUG_LOG.push({type, msg, t});
-  const el = document.getElementById("debug");
-  if(el){
-    const color = type==="OK"?"ok":type==="ERR"?"err":"info";
-    el.innerHTML += `<div class="${color}">${line}</div>`;
-    el.scrollTop = el.scrollHeight;
-  }
-  console.log(line);
-}
-document.getElementById("debugToggle").onclick = () => {
-  const d = document.getElementById("debug");
-  d.classList.toggle("show");
-  if(d.classList.contains("show")) d.scrollTop = d.scrollHeight;
-};
+function log(type, msg){ console.log("[" + type + "] " + msg); }
 
 /* ============================================================
    3. ÉTAT GLOBAL
    ============================================================ */
 const state = {
   auth: null, db: null, user: null, profile: null,
-  isAdmin: false, settings: {fee:2000, durationDays:30, plans:[]},
-  courses: [], payments: [], unsubs: [], mode:"login", proofData:null
+  isAdmin: false, settings: {plans:[]},
+  courses: [], payments: [], unsubs: [], mode:"login", proofData:null,
+  signingUp:false, wantOpen:false, settingsLoaded:false, draftPlans:[], dirty:false
 };
 
 /* ============================================================
@@ -270,6 +283,7 @@ try{
   const app = firebase.initializeApp(FIREBASE_CONFIG);
   state.auth = firebase.auth();
   state.db = firebase.firestore();
+  state.auth.languageCode = "fr";
   log("OK", "Firebase initialisé. Project: " + FIREBASE_CONFIG.projectId);
 }catch(e){
   fbInitError = e;
@@ -290,11 +304,18 @@ function toast(msg, ms=3500){
 function message(id, msg, type="ok"){
   const el = $(id); if(!el) return;
   el.className = "formMsg " + (type==="error"?"error":"ok");
+  el.setAttribute("role", "status");
   el.textContent = msg;
 }
 function clearMessage(id){ const el=$(id); if(el){ el.className=""; el.textContent=""; } }
-function showModal(id){ $(id).classList.add("show"); }
-function hideModal(id){ $(id).classList.remove("show"); }
+function syncLock(){ document.body.classList.toggle("lock", !!document.querySelector(".modal.show")); }
+function showModal(id){ $(id).classList.add("show"); syncLock(); }
+function hideModal(id){ $(id).classList.remove("show"); syncLock(); }
+document.addEventListener("keydown", e => {
+  if(e.key !== "Escape") return;
+  const open = [...document.querySelectorAll(".modal.show")];
+  if(open.length) hideModal(open[open.length-1].id);
+});
 function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function money(n){ return Number(n||0).toLocaleString("fr-FR"); }
 function dateText(t){ try{ return t?.toDate ? t.toDate().toLocaleDateString("fr-FR") : ""; }catch{ return ""; } }
@@ -312,13 +333,14 @@ function friendly(e){
     "auth/network-request-failed":"Connexion Internet indisponible.",
     "auth/operation-not-allowed":"La connexion par e-mail/mot de passe n'est pas activée. Activez-la dans Firebase Console → Authentication → Sign-in method.",
     "permission-denied":"Action refusée par Firestore. Vérifiez les règles.",
-    "unavailable":"Firebase injoignable. Vérifiez votre connexion."
+    "unavailable":"Service injoignable. Vérifiez votre connexion.",
+    "failed-precondition":"Configuration Firestore incomplète (index manquant)."
   };
   return map[c] || e.message || "Erreur inconnue.";
 }
 
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => hideModal(b.dataset.close)));
-document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) m.classList.remove("show"); }));
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) hideModal(m.id); }));
 $("year").textContent = new Date().getFullYear();
 
 /* ============================================================
@@ -340,6 +362,8 @@ function setAuthMode(mode){
   $("nameField").classList.toggle("hidden", !signup);
   $("displayName").required = signup;
   $("authSubmit").textContent = signup ? "Créer mon compte" : "Se connecter";
+  $("password").setAttribute("minlength", signup ? 8 : 0);
+  $("password").autocomplete = signup ? "new-password" : "current-password";
   $("forgotBtn").classList.toggle("hidden", signup);
   clearMessage("authMessage");
 }
@@ -357,50 +381,38 @@ $("authForm").addEventListener("submit", async e => {
   try{
     if(state.mode === "signup"){
       if(name.length < 2){ throw new Error("Veuillez saisir votre nom complet."); }
-      log("INFO", "Inscription: " + email);
+      state.signingUp = true;
       const cred = await state.auth.createUserWithEmailAndPassword(email, password);
-      log("OK", "Compte créé UID=" + cred.user.uid);
-
+      let profileOk = true;
+      try{ await cred.user.updateProfile({displayName: name}); }catch(e){ log("ERR", "updateProfile: " + e.message); }
+      try{ await cred.user.sendEmailVerification(); }catch(e){ log("ERR", "sendEmailVerification: " + e.message); }
       try{
-        await cred.user.updateProfile({displayName: name});
-        log("OK", "displayName mis à jour");
-      }catch(e){ log("ERR", "updateProfile: " + e.message); }
-
-      try{
-        await cred.user.sendEmailVerification();
-        log("OK", "Email de vérification envoyé");
-      }catch(e){ log("ERR", "sendEmailVerification: " + e.message); }
-
-      // Création du profil Firestore
-      try{
-        const role = email === ADMIN_EMAIL.toLowerCase() ? "admin" : "member";
         await state.db.collection("users").doc(cred.user.uid).set({
           uid: cred.user.uid, name, email, phone: "",
-          role, membershipStatus: "inactive",
+          role: "member", membershipStatus: "inactive",
           referralCode: cred.user.uid.slice(0,8).toUpperCase(),
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        log("OK", "Profil Firestore créé (role=" + role + ")");
-      }catch(e){
-        log("ERR", "Firestore setDoc: " + e.message);
-        throw new Error("Compte Auth créé, mais Firestore a refusé l'écriture : " + friendly(e) + ". Vérifiez les règles Firestore.");
-      }
-
+      }catch(e){ profileOk = false; log("ERR", "Firestore profil: " + e.message); }
       await state.auth.signOut();
-      hideModal("authModal");
-      toast("Compte créé ! Vérifiez votre e-mail puis connectez-vous.", 6000);
       setAuthMode("login");
-      $("email").value = email;
+      $("email").value = email; $("password").value = "";
+      message("authMessage", profileOk
+        ? "Compte créé ! Vérifiez votre e-mail puis connectez-vous."
+        : "Compte créé. Votre profil sera finalisé à la première connexion. Vérifiez votre e-mail.");
     } else {
       log("INFO", "Connexion: " + email);
+      state.wantOpen = true;
       await state.auth.signInWithEmailAndPassword(email, password);
       log("OK", "Connexion réussie");
       hideModal("authModal");
     }
   }catch(err){
+    state.wantOpen = false;
     log("ERR", "Auth: " + (err.code||"") + " — " + err.message);
     message("authMessage", friendly(err), "error");
   }finally{
+    state.signingUp = false;
     $("authSubmit").disabled = false;
   }
 });
@@ -421,95 +433,117 @@ $("forgotBtn").onclick = async () => {
 /* ============================================================
    7. ÉTAT AUTHENTIFIÉ
    ============================================================ */
+function updateNav(){
+  const on = !!state.user;
+  $("loginOpen").classList.toggle("hidden", on);
+  $("registerOpen").classList.toggle("hidden", on);
+  $("spaceOpen").classList.toggle("hidden", !on);
+  $("logoutNav").classList.toggle("hidden", !on);
+}
+
+function clearUserData(){
+  state.unsubs.forEach(fn => { try{ fn(); }catch{} });
+  state.unsubs = [];
+}
+
+async function loadUser(user, open){
+  clearUserData();
+  state.user = user;
+  const ref = state.db.collection("users").doc(user.uid);
+  let snap = await ref.get();
+  if(!snap.exists){
+    await ref.set({
+      uid: user.uid, name: user.displayName||"", email: user.email, phone:"",
+      role: "member", membershipStatus: "inactive",
+      referralCode: user.uid.slice(0,8).toUpperCase(),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    snap = await ref.get();
+  }
+  state.profile = snap.data();
+  state.isAdmin = !!user.emailVerified && (user.email||"").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  renderDashboard();
+  renderAdminSettings();
+  renderPlans();
+  updateNav();
+  if(open){ goView("overview"); showModal("appModal"); }
+  subscribeData();
+}
+
 if(state.auth){
   state.auth.onAuthStateChanged(async user => {
-    log("INFO", "onAuthStateChanged → " + (user ? user.email : "déconnecté"));
-
-    state.unsubs.forEach(fn => { try{ fn(); }catch{} });
-    state.unsubs = [];
-    state.user = user;
-
+    if(state.signingUp) return;
     if(!user){
-      state.profile = null;
-      state.isAdmin = false;
+      clearUserData();
+      state.user = null; state.profile = null; state.isAdmin = false;
+      state.payments = []; state.dirty = false;
       hideModal("appModal");
+      updateNav();
+      renderPlans();
       return;
     }
-
-    try{
-      // Récupération ou création du profil
-      let snap = await state.db.collection("users").doc(user.uid).get();
-      if(!snap.exists){
-        const role = (user.email||"").toLowerCase() === ADMIN_EMAIL.toLowerCase() ? "admin" : "member";
-        await state.db.collection("users").doc(user.uid).set({
-          uid: user.uid, name: user.displayName||"", email: user.email, phone:"",
-          role, membershipStatus: "inactive",
-          referralCode: user.uid.slice(0,8).toUpperCase(),
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        log("OK", "Profil créé à la volée (role=" + role + ")");
-        snap = await state.db.collection("users").doc(user.uid).get();
-      }
-
-      state.profile = snap.data();
-      log("OK", "Profil chargé. role=" + state.profile.role + ", status=" + state.profile.membershipStatus);
-
-      // Détection admin — DOUBLE critère
-      const emailMatch = (user.email||"").toLowerCase() === ADMIN_EMAIL.toLowerCase();
-      const roleMatch = state.profile.role === "admin";
-      state.isAdmin = user.emailVerified && (emailMatch || roleMatch);
-
-      log("INFO", "Admin? emailMatch=" + emailMatch + ", roleMatch=" + roleMatch + ", verified=" + user.emailVerified + " → " + state.isAdmin);
-
-      if(!user.emailVerified){
-        toast("⚠️ Vérifiez votre adresse e-mail pour activer toutes les fonctionnalités.", 6000);
-      }
-
-      renderDashboard();
-      showModal("appModal");
-      subscribeData();
-    }catch(e){
-      log("ERR", "handleAuth: " + e.message);
-      toast("Erreur chargement profil : " + friendly(e), 6000);
+    const open = state.wantOpen; state.wantOpen = false;
+    try{ await loadUser(user, open); }
+    catch(e){
+      log("ERR", "loadUser: " + e.message);
+      toast("Erreur de chargement du profil : " + friendly(e), 6000);
     }
   });
 }
+
+function subscribePublic(){
+  const db = state.db;
+  db.collection("settings").doc("public").onSnapshot(s => {
+    if(s.exists){
+      state.settings = {...state.settings, ...s.data()};
+      if(!Array.isArray(state.settings.plans)) state.settings.plans = [];
+    }
+    state.settingsLoaded = true;
+    renderPlans();
+    renderAdminSettings();
+  }, e => {
+    log("ERR", "settings: " + e.message);
+    $("publicPlans").innerHTML = '<div class="empty">Les formules sont momentanément indisponibles.</div>';
+  });
+  db.collection("courses").where("published","==",true).limit(50).onSnapshot(s => {
+    state.courses = s.docs.map(d => ({id: d.id, ...d.data()}))
+      .sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
+    renderCourses();
+  }, e => {
+    log("ERR", "courses: " + e.message);
+    $("publicCourses").innerHTML = '<div class="empty">Les formations sont momentanément indisponibles.</div>';
+  });
+}
+
+$("resendVerif").onclick = async () => {
+  try{ await state.user.sendEmailVerification(); toast("Lien de vérification envoyé."); }
+  catch(e){ toast(friendly(e)); }
+};
+$("checkVerif").onclick = async () => {
+  try{
+    await state.user.reload();
+    await state.user.getIdToken(true);
+    await loadUser(state.auth.currentUser, false);
+    toast(state.user.emailVerified ? "Adresse e-mail vérifiée." : "Adresse pas encore vérifiée.");
+  }catch(e){ toast(friendly(e)); }
+};
 
 /* ============================================================
    8. ABONNEMENTS TEMPS RÉEL
    ============================================================ */
 function subscribeData(){
   const db = state.db, uid = state.user.uid;
+  const byDate = (a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0);
 
-  // Settings publics
-  state.unsubs.push(db.collection("settings").doc("public").onSnapshot(s => {
-    if(s.exists){
-      state.settings = {...state.settings, ...s.data()};
-      if(!Array.isArray(state.settings.plans)) state.settings.plans = [];
-      renderPlans();
-      renderAdminSettings();
-    } else {
-      log("INFO", "Settings/public inexistant (normal au début)");
-    }
-  }, e => log("ERR", "settings snapshot: " + e.message)));
-
-  // Cours publiés
-  state.unsubs.push(db.collection("courses").where("published","==",true).orderBy("createdAt","desc").limit(50).onSnapshot(s => {
-    state.courses = s.docs.map(d => ({id: d.id, ...d.data()}));
-    renderCourses();
-  }, e => log("ERR", "courses snapshot: " + e.message)));
-
-  // Mes paiements
-  state.unsubs.push(db.collection("payments").where("userId","==",uid).orderBy("createdAt","desc").limit(50).onSnapshot(s => {
-    state.payments = s.docs.map(d => ({id: d.id, ...d.data()}));
+  state.unsubs.push(db.collection("payments").where("userId","==",uid).limit(50).onSnapshot(s => {
+    state.payments = s.docs.map(d => ({id: d.id, ...d.data()})).sort(byDate);
     renderPayments();
     $("kpiPayments").textContent = state.payments.length;
     renderPlans();
-  }, e => log("ERR", "payments snapshot: " + e.message)));
+  }, e => log("ERR", "payments: " + e.message)));
 
-  // Paiements admin
   if(state.isAdmin){
-    state.unsubs.push(db.collection("payments").orderBy("createdAt","desc").limit(100).onSnapshot(s => {
+    state.unsubs.push(db.collection("payments").orderBy("createdAt","desc").limit(50).onSnapshot(s => {
       renderAdminPayments(s.docs.map(d => ({id: d.id, ...d.data()})));
     }, e => log("ERR", "admin payments: " + e.message)));
   }
@@ -528,14 +562,16 @@ function renderDashboard(){
   const active = p.membershipStatus === "active" &&
     p.membershipExpiresAt && p.membershipExpiresAt.toDate() > new Date();
 
-  $("memberStatus").textContent = active ? "Actif" : "Inactif";
+  $("memberStatus").textContent = active ? "Actif · jusqu'au " + dateText(p.membershipExpiresAt) : "Inactif";
   $("memberStatus").className = "status " + (active ? "active" : "pending");
   $("kpiStatus").textContent = active ? "Actif" : "Inactif";
   $("adminNav").classList.toggle("hidden", !state.isAdmin);
-  if(state.isAdmin) $("appTitle").textContent = "Administration";
+  $("appTitle").textContent = state.isAdmin ? "Administration" : "Mon espace";
+  $("verifyBanner").classList.toggle("hidden", !!state.user.emailVerified);
 }
 
 function renderPlans(){
+  if(!state.settingsLoaded) return;
   const plans = state.settings.plans || [];
   if(!plans.length){
     const html = '<div class="empty">Aucune offre configurée pour l\'instant.</div>';
@@ -551,7 +587,7 @@ function renderPlans(){
     let label = "Choisir", disabled = false, note = "";
     if(active){ label = "Déjà actif"; disabled = true; }
     else if(pending){ label = "Demande en cours"; disabled = true; note = "Une demande est déjà en attente."; }
-    else if(!p.link){ label = "Lien non configuré"; disabled = true; note = "Contactez l'admin."; }
+    else if(!p.link){ label = "Bientôt disponible"; disabled = true; note = state.isAdmin ? "Ajoutez le lien SasPay dans Administration." : ""; }
 
     return `<article class="plan">
       <h3>${esc(p.name)}</h3>
@@ -573,7 +609,7 @@ function choosePlan(id){
   const p = (state.settings.plans||[]).find(x => x.id === id);
   if(!p) return;
   if(!p.link){ toast("Formule indisponible."); return; }
-  if(!state.user.emailVerified){ toast("Vérifiez votre e-mail."); return; }
+  if(!state.user.emailVerified){ toast("Vérifiez d'abord votre e-mail (voir Mon espace)."); return; }
   if(state.profile?.membershipStatus === "active" && state.profile?.membershipExpiresAt?.toDate() > new Date()){
     toast("Adhésion déjà active."); return;
   }
@@ -613,8 +649,8 @@ function compressImage(file){
         c.getContext("2d").drawImage(img,0,0,c.width,c.height);
         URL.revokeObjectURL(url);
         let q = .72, data = c.toDataURL("image/jpeg", q);
-        while(data.length > 420000 && q > .35){ q -= .08; data = c.toDataURL("image/jpeg", q); }
-        if(data.length > 480000) reject(new Error("Trop lourd"));
+        while(data.length > 300000 && q > .35){ q -= .08; data = c.toDataURL("image/jpeg", q); }
+        if(data.length > 330000) reject(new Error("Trop lourd"));
         else resolve(data);
       }catch(e){ reject(e); }
     };
@@ -677,39 +713,52 @@ function renderCourses(){
   $("kpiCourses").textContent = state.courses.length;
 }
 
+function readPlans(){
+  return state.draftPlans.map((p,i) => {
+    const g = k => document.querySelector(`[data-planfield="${k}"][data-index="${i}"]`)?.value ?? "";
+    return {...p, name:g("name").trim(), price:Number(g("price")), durationDays:Number(g("durationDays")),
+      link:g("link").trim(), description:g("description").trim()};
+  });
+}
+
 function renderAdminSettings(){
   if(!state.isAdmin) return;
-  const plans = state.settings.plans || [];
-  $("cfgFee").value = state.settings.fee ?? 2000;
-  $("cfgDuration").value = state.settings.durationDays ?? 30;
-  $("adminPlans").innerHTML = plans.map((p,i) => `<div class="card" style="margin:10px 0;padding:14px">
+  if(!state.dirty) state.draftPlans = (state.settings.plans || []).map(p => ({...p}));
+  const box = $("adminPlans");
+  box.innerHTML = state.draftPlans.length ? state.draftPlans.map((p,i) => `<div class="card" style="margin:10px 0;padding:14px">
     <div class="field"><label>Nom</label><input data-planfield="name" data-index="${i}" value="${esc(p.name)}"></div>
-    <div class="field"><label>Prix</label><input type="number" min="0" data-planfield="price" data-index="${i}" value="${Number(p.price)||0}"></div>
-    <div class="field"><label>Durée (j)</label><input type="number" min="1" data-planfield="durationDays" data-index="${i}" value="${Number(p.durationDays)||30}"></div>
+    <div class="field"><label>Prix (FCFA)</label><input type="number" min="0" data-planfield="price" data-index="${i}" value="${Number(p.price)||0}"></div>
+    <div class="field"><label>Durée (jours)</label><input type="number" min="1" data-planfield="durationDays" data-index="${i}" value="${Number(p.durationDays)||30}"></div>
     <div class="field"><label>Lien SasPay (HTTPS)</label><input type="url" data-planfield="link" data-index="${i}" value="${esc(p.link||"")}"></div>
     <div class="field"><label>Description</label><input data-planfield="description" data-index="${i}" value="${esc(p.description||"")}"></div>
-  </div>`).join("");
+    <button class="btn danger" type="button" data-delplan="${i}">Supprimer cette formule</button>
+  </div>`).join("") : '<div class="empty">Aucune formule. Ajoutez-en une.</div>';
+  box.querySelectorAll("input").forEach(i => i.oninput = () => { state.dirty = true; });
+  box.querySelectorAll("[data-delplan]").forEach(b => b.onclick = () => {
+    state.draftPlans = readPlans();
+    state.draftPlans.splice(Number(b.dataset.delplan), 1);
+    state.dirty = true; renderAdminSettings();
+  });
 }
+
+$("addPlan").onclick = () => {
+  state.draftPlans = readPlans();
+  state.draftPlans.push({id:"plan_" + Date.now(), name:"", price:0, durationDays:30, link:"", description:""});
+  state.dirty = true; renderAdminSettings();
+};
 
 $("saveSettings").onclick = async () => {
   if(!state.isAdmin) return;
-  const plans = (state.settings.plans || []).map((p,i) => {
-    const get = k => document.querySelector(`[data-planfield="${k}"][data-index="${i}"]`)?.value;
-    return {...p, name:get("name").trim(), price:Number(get("price")),
-      durationDays:Number(get("durationDays")), link:get("link").trim(),
-      description:get("description").trim()};
-  });
-  if(plans.some(p => !p.name || p.price < 0 || p.durationDays < 1 || (p.link && !/^https:\/\//i.test(p.link)))){
-    return message("settingsMessage","Vérifiez les champs (liens HTTPS).","error");
+  const plans = readPlans();
+  if(plans.some(p => !p.name || !(p.price >= 0) || !(p.durationDays >= 1) || (p.link && !/^https:\/\//i.test(p.link)))){
+    return message("settingsMessage","Vérifiez les champs (nom obligatoire, liens HTTPS).","error");
   }
   try{
     await state.db.collection("settings").doc("public").set({
-      fee: Number($("cfgFee").value)||0,
-      durationDays: Number($("cfgDuration").value)||30,
       plans, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }, {merge:true});
+    state.dirty = false;
     message("settingsMessage","Enregistré.");
-    log("OK", "Settings sauvegardés");
   }catch(e){
     log("ERR", "saveSettings: " + e.message);
     message("settingsMessage", friendly(e), "error");
@@ -735,11 +784,10 @@ function renderAdminPayments(items){
     : '<div class="empty">Aucune demande.</div>';
 
   document.querySelectorAll("[data-proof]").forEach(b => b.onclick = () => {
-    const p = items.find(x => x.id === b.dataset.proof);
-    const src = safe(p?.proofImage);
+    const src = safe(items.find(x => x.id === b.dataset.proof)?.proofImage);
     if(!src) return;
-    const w = window.open("","_blank");
-    if(w){ w.document.write(`<title>Preuve</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="${src}" style="max-width:100%">`); w.document.close(); }
+    $("proofViewImg").src = src;
+    showModal("proofViewModal");
   });
   document.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => decidePayment(items.find(p => p.id === b.dataset.approve), "approved"));
   document.querySelectorAll("[data-reject]").forEach(b => b.onclick = () => decidePayment(items.find(p => p.id === b.dataset.reject), "rejected"));
@@ -817,6 +865,9 @@ $("logoutBtn").onclick = async () => {
   toast("Déconnecté.");
 };
 
+$("logoutNav").onclick = $("logoutBtn").onclick;
+$("spaceOpen").onclick = () => showModal("appModal");
+
 document.querySelectorAll("#sideNav [data-view]").forEach(b => b.onclick = () => goView(b.dataset.view));
 document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goView(b.dataset.goto));
 
@@ -831,9 +882,9 @@ function goView(v){
    10. FIN — Message d'état
    ============================================================ */
 if(fbInitError){
-  toast("❌ Firebase non initialisé. Cliquez sur 🐛 Debug.", 10000);
+  toast("Service momentanément indisponible. Rechargez la page.", 10000);
 } else {
-  log("OK", "Plateforme prête. Cliquez sur 🐛 Debug pour voir les logs.");
+  subscribePublic();
 }
 </script>
 </body></html>
