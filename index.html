@@ -3,888 +3,778 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b46">
-<title>INDÉPENDANCE FINANCIÈRE — Formations et adhésion</title>
-<meta name="description" content="Plateforme de formations pratiques : créez votre compte, choisissez votre formule et progressez avec un parcours structuré.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102b46'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23e7b34c' font-family='Arial'%3EIF%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f172a">
+<title>INDÉPENDANCE FINANCIÈRE - Gestion de Capital</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--navy:#102b46;--gold:#e7b34c;--ink:#182536;--muted:#64748b;--bg:#f4f7fb;--line:#e4eaf1;--green:#16794b;--red:#b42318;--shadow:0 18px 50px rgba(16,43,70,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,92%);margin:auto}
-.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.primary{background:var(--navy);color:#fff}
-.soft{background:#edf2f7;color:var(--navy)}
-.danger{background:#fff0ee;color:var(--red)}
-.gold{background:var(--gold);color:#1d2b3b}
+:root{--navy:#0f172a;--navy-light:#1e293b;--gold:#e7b34c;--ink:#1e293b;--muted:#64748b;--bg:#f1f5f9;--line:#e2e8f0;--green:#10b981;--red:#ef4444;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;transition:0.2s}a{text-decoration:none;color:inherit}
+.wrap{width:min(1200px,95%);margin:auto}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.1)} .btn:disabled{opacity:0.5;cursor:not-allowed}
+.primary{background:var(--navy);color:#fff} .soft{background:#e2e8f0;color:var(--navy)} .danger{background:#fee2e2;color:var(--red)} .gold{background:var(--gold);color:#000} .green{background:#d1fae5;color:var(--green)}
 .hidden{display:none!important}
-.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;color:var(--navy)}
-.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--navy),#23567d);color:#fff;display:grid;place-items:center;font-weight:900}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;font-weight:700}
-.navactions{display:flex;gap:9px;align-items:center}
-.hero{padding:70px 0;background:linear-gradient(120deg,#f8fafc,#eef3f8)}
-.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.06;letter-spacing:-.04em;color:var(--navy);margin:15px 0}
-.eyebrow{color:#9b6b17;font-size:11px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
-.section{padding:60px 0}
-.section h2{font-size:clamp(26px,3vw,36px);color:var(--navy);margin:8px 0 12px}
-.sectionHead p{color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{color:var(--navy);margin:0 0 7px}
-.card p{color:var(--muted);font-size:13px;margin:0}
-.footer{background:#0c2238;color:#d5dfeb;padding:35px 0;margin-top:40px}
-.footer small{color:#9db0c2}
-.modal{position:fixed;inset:0;background:#07182bd9;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--navy)}
+.brandmark{width:40px;height:40px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.navactions{display:flex;gap:12px}
+.hero{padding:80px 0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:#fff;text-align:center}
+.hero h1{font-size:clamp(32px,5vw,56px);margin:0 0 15px;line-height:1.1}
+.hero p{font-size:18px;color:#94a3b8;max-width:700px;margin:0 auto 30px}
+.section{padding:60px 0} .section h2{text-align:center;font-size:32px;color:var(--navy);margin-bottom:40px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);margin-bottom:24px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
 .modal.show{display:flex}
-.dialog{width:min(540px,100%);background:#fff;border-radius:20px;padding:25px;max-height:92vh;overflow:auto}
-.dialog.wide{width:min(980px,100%)}
-.dialogHead{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.dialog h2{color:var(--navy);margin:0}
-.x{border:0;background:#eef2f6;border-radius:50%;width:36px;height:36px;font-size:20px}
-.tabs{display:flex;background:#eef2f6;padding:4px;border-radius:11px;margin:18px 0}
-.tabs button{flex:1;border:0;border-radius:8px;padding:9px;background:transparent;font-weight:750;color:var(--muted)}
-.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #102b4612}
-.field{display:grid;gap:6px;margin:13px 0}
-.field label{font-size:12px;font-weight:800;color:#46566a}
-.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d6dee8;border-radius:10px;background:#fff;color:var(--ink);outline:none}
-.field input:focus,.field textarea:focus{border-color:#6b91b2;box-shadow:0 0 0 3px #dce9f5}
-.formMsg{font-size:13px;padding:10px;border-radius:9px;margin:10px 0}
-.formMsg.error{background:#fff0ee;color:var(--red)}
-.formMsg.ok{background:#eaf7ef;color:var(--green)}
-.appShell{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}
-.side{background:var(--navy);color:#fff;border-radius:16px;padding:15px;height:max-content}
-.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#d7e3ee;padding:11px;border-radius:9px;margin:3px 0;font-weight:650}
-.side button.active,.side button:hover{background:#ffffff1a;color:#fff}
-.side .logout{margin-top:14px;border-top:1px solid #ffffff22;padding-top:14px;border-radius:0;color:#ffb4a8}
-.dashHead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:17px}
-.dashHead h2{margin:0;color:var(--navy)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi span{display:block;color:var(--muted);font-size:11px}
-.kpi b{font-size:22px;color:var(--navy)}
-.status{display:inline-block;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:850;background:#eef2f6;color:#526174}
-.status.pending{background:#fff4d8;color:#8a5a00}
-.status.active,.status.approved{background:#e7f6ed;color:var(--green)}
-.status.rejected{background:#fff0ee;color:var(--red)}
-.empty{padding:22px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:13px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:100;box-shadow:var(--shadow);max-width:92%;display:none}
-.toast.show{display:block}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
-th{background:#f4f7fa;color:#516174;font-size:11px;text-transform:uppercase}
-.tableWrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px}
-.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.plan h3{color:var(--navy);margin:0}
-.price{font-size:29px;font-weight:900;color:var(--navy);margin:10px 0}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:800px){.grid3,.plans{grid-template-columns:1fr 1fr}.appShell{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.side button{white-space:nowrap;width:auto}}
-@media(max-width:540px){.grid3,.plans{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+.dialog{width:min(540px,100%);background:#fff;border-radius:16px;padding:24px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}
+.dialog.wide{width:min(1100px,100%)}
+.dialogHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.dialogHead h2{margin:0;color:var(--navy);font-size:22px}
+.x{border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-size:20px;display:grid;place-items:center}
+.tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:10px;margin-bottom:20px}
+.tabs button{flex:1;border:0;border-radius:8px;padding:10px;background:transparent;font-weight:600;color:var(--muted)}
+.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:700;color:#475569}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;outline:none;transition:border 0.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.formMsg{font-size:13px;padding:10px;border-radius:8px;margin-top:10px;display:none}
+.formMsg.error{background:#fee2e2;color:var(--red);display:block} .formMsg.ok{background:#d1fae5;color:var(--green);display:block}
+.appShell{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:24px}
+.side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;height:calc(100vh - 120px);position:sticky;top:94px;overflow-y:auto}
+.side button{display:flex;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:#475569;padding:12px 16px;border-radius:8px;margin-bottom:4px;font-weight:600;font-size:14px}
+.side button:hover{background:#f1f5f9;color:var(--navy)} .side button.active{background:var(--navy);color:#fff}
+.side .menu-title{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;margin:16px 0 8px 16px;font-weight:800}
+.side .logout{color:var(--red)} .side .logout:hover{background:#fee2e2;color:var(--red)}
 .content{min-width:0}
-body.lock{overflow:hidden}
-html{scroll-behavior:smooth}
-:focus-visible{outline:3px solid #9cc2e6;outline-offset:2px}
-.navlinks{display:flex;gap:22px;margin-left:auto;margin-right:10px}
-.navlinks a{color:#46566a;font-weight:650;font-size:14px}.navlinks a:hover{color:var(--navy)}
-.hero{border-bottom:1px solid var(--line)}
-.hero h1 span{color:#9b6b17}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
-.banner{background:#fff4d8;color:#6b4a00;border:1px solid #f0d88f;border-radius:12px;padding:12px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}
-.banner .btn{padding:7px 12px;font-size:13px}
-.plan{display:flex;flex-direction:column}.plan .btn{margin-top:auto!important}
-.card h3+p{line-height:1.6}
-@media(max-width:800px){.navlinks{display:none}.navactions{margin-left:auto}.nav .btn{padding:9px 12px;font-size:13px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.kpi span{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:8px}
+.kpi b{font-size:24px;color:var(--navy)}
+.tableWrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line)}
+th{background:#f8fafc;color:#475569;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:0.5px}
+tr:last-child td{border-bottom:none}
+.status{display:inline-flex;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase}
+.status.pending{background:#fef3c7;color:#d97706} .status.approved{background:#d1fae5;color:var(--green)} .status.rejected{background:#fee2e2;color:var(--red)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 24px;border-radius:8px;z-index:200;display:none;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);font-weight:500}
+.toast.show{display:block;animation:slideUp 0.3s}
+@keyframes slideUp{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.alert{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:16px;font-size:14px}
+@media(max-width:900px){.appShell{grid-template-columns:1fr}.side{height:auto;position:static;display:flex;overflow-x:auto;gap:8px;padding:8px}.side button{margin-bottom:0;white-space:nowrap}.side .menu-title{display:none}}
 </style>
 </head>
 <body>
 
-<!-- ================= HEADER ================= -->
 <header class="top"><div class="wrap nav">
-<a class="brand" href="#"><span class="brandmark">IF</span><span>INDÉPENDANCE FINANCIÈRE<small>APPRENDRE • PRATIQUER • PROGRESSER</small></span></a>
-<nav class="navlinks" aria-label="Navigation"><a href="#formations">Formations</a><a href="#comment">Fonctionnement</a><a href="#offres">Formules</a></nav>
+<a class="brand" href="#"><span class="brandmark">IF</span><span>INDÉPENDANCE FINANCIÈRE</span></a>
 <div class="navactions">
 <button class="btn soft" id="loginOpen">Connexion</button>
 <button class="btn primary" id="registerOpen">Créer un compte</button>
-<button class="btn primary hidden" id="spaceOpen">Mon espace</button>
-<button class="btn soft hidden" id="logoutNav">Déconnexion</button>
 </div>
 </div></header>
 
-<!-- ================= HERO ================= -->
-<section class="hero"><div class="wrap">
-<div class="eyebrow">Construire ses compétences</div>
-<h1>Vos compétences.<br>Votre avenir.</h1>
-<p style="color:#526174;font-size:17px;max-width:600px">Une plateforme pour apprendre, développer des compétences pratiques et avancer avec un parcours structuré.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
-<button class="btn primary" id="heroRegister">Créer mon compte</button>
-<a class="btn soft" href="#formations">Voir les formations</a>
+<section class="hero">
+<div class="wrap">
+<div id="publicAnnouncement" class="hidden" style="background:var(--gold);color:#000;padding:12px;border-radius:8px;margin-bottom:20px;font-weight:bold;display:inline-block"></div>
+<h1>Investissez dans l'économie réelle.</h1>
+<p>Des plans clairs, des revenus quotidiens et un suivi rigoureux de votre capital.</p>
+<button class="btn primary" id="heroRegister" style="margin-top:20px;font-size:16px;padding:14px 28px">Découvrir les plans</button>
 </div>
-</div></section>
+</section>
 
-<!-- ================= FORMATIONS ================= -->
-<section class="section" id="formations"><div class="wrap">
-<h2>Formations</h2>
-<div id="publicCourses" class="grid3"><div class="empty">Chargement…</div></div>
-</div></section>
+<section class="section" id="offres">
+<div class="wrap">
+<h2>Nos Plans d'Investissement</h2>
+<div id="publicPlans" class="grid3"><div class="card" style="text-align:center;color:var(--muted)">Chargement des plans...</div></div>
+</div>
+</section>
 
-<!-- ================= FONCTIONNEMENT ================= -->
-<section class="section" id="comment"><div class="wrap">
-<h2>Comment ça marche</h2>
-<div class="grid3">
-<div class="card"><span class="num">1</span><h3>Créez votre compte</h3><p>Inscrivez-vous avec votre adresse e-mail et confirmez-la grâce au lien reçu.</p></div>
-<div class="card"><span class="num">2</span><h3>Choisissez une formule</h3><p>Réglez le montant via SasPay depuis le lien associé à la formule.</p></div>
-<div class="card"><span class="num">3</span><h3>Envoyez votre preuve</h3><p>Joignez votre reçu : votre adhésion est activée après vérification.</p></div>
-</div></div></section>
-
-<!-- ================= OFFRES ================= -->
-<section class="section" style="background:#edf2f7" id="offres"><div class="wrap">
-<h2>Choisissez votre formule</h2>
-<div id="publicPlans" class="plans"><div class="empty">Chargement…</div></div>
-</div></section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px">
-<div><b>INDÉPENDANCE FINANCIÈRE</b><br><small>Apprendre • Pratiquer • Progresser</small></div>
-<small>© <span id="year"></span> — Tous droits réservés.</small>
-</div></footer>
-
-<!-- ================= MODAL AUTH ================= -->
-<div class="modal" id="authModal"><div role="dialog" aria-modal="true" class="dialog">
-<div class="dialogHead"><h2 id="authTitle">Bienvenue</h2><button class="x" aria-label="Fermer" data-close="authModal">×</button></div>
+<!-- MODAL AUTH -->
+<div class="modal" id="authModal"><div class="dialog">
+<div class="dialogHead"><h2 id="authTitle">Bienvenue</h2><button class="x" data-close="authModal">×</button></div>
 <div class="tabs"><button id="loginTab" class="active">Connexion</button><button id="signupTab">Créer un compte</button></div>
 <form id="authForm">
-<div class="field hidden" id="nameField"><label for="displayName">Nom complet</label><input id="displayName" maxlength="80" placeholder="Votre nom" autocomplete="name"></div>
-<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" required autocomplete="current-password"></div>
+<div class="field hidden" id="nameField"><label>Nom complet</label><input id="displayName" required></div>
+<div class="field"><label>Email</label><input id="email" type="email" required></div>
+<div class="field"><label>Mot de passe</label><input id="password" type="password" required minlength="6"></div>
+<div class="field hidden" id="refField"><label>Code de parrainage (Optionnel)</label><input id="refCodeInput"></div>
 <button class="btn primary" style="width:100%" id="authSubmit">Se connecter</button>
-<button class="btn soft" type="button" id="forgotBtn" style="width:100%;margin-top:8px">Mot de passe oublié ?</button>
-<div id="authMessage"></div>
+<div id="authMessage" class="formMsg"></div>
 </form>
 </div></div>
 
-<!-- ================= MODAL APP ================= -->
-<div class="modal" id="appModal"><div role="dialog" aria-modal="true" class="dialog wide">
-<div class="dialogHead"><div><div class="eyebrow">Espace sécurisé</div><h2 id="appTitle">Mon espace</h2></div><button class="x" aria-label="Fermer" data-close="appModal">×</button></div>
+<!-- MODAL APP -->
+<div class="modal" id="appModal"><div class="dialog wide">
+<div class="dialogHead">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="brandmark" style="width:36px;height:36px;font-size:14px">IF</span>
+    <h2 id="appTitle">Mon Espace</h2>
+  </div>
+  <button class="x" data-close="appModal">×</button>
+</div>
+
 <div class="appShell">
 <aside class="side" id="sideNav">
-<button data-view="overview" class="active">Vue d'ensemble</button>
-<button data-view="membership">Mon adhésion</button>
-<button data-view="courses">Formations</button>
-<button data-view="profile">Mon profil</button>
-<button data-view="admin" id="adminNav" class="hidden">Administration</button>
-<button id="logoutBtn" class="logout">Déconnexion</button>
+  <div class="menu-title">Mon Espace</div>
+  <button data-view="overview" class="active">Tableau de bord</button>
+  <button data-view="plans">Investir</button>
+  <button data-view="wallet">Portefeuille</button>
+  <button data-view="history">Historique</button>
+  <button data-view="referrals">Parrainage</button>
+  <button data-view="profile">Mon Profil</button>
+  <button data-view="support">Support Client</button>
+  
+  <div id="adminMenu" class="hidden">
+    <div class="menu-title" style="color:var(--gold)">Administration</div>
+    <button data-view="admin-dashboard">Statistiques & Gains</button>
+    <button data-view="admin-users">Gestion des Membres</button>
+    <button data-view="admin-tx">Valider Dépôts/Retraits</button>
+    <button data-view="admin-tickets">Messages Support</button>
+    <button data-view="admin-settings">Configuration</button>
+  </div>
+  
+  <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
+    <button id="logoutBtn" class="logout">Déconnexion</button>
+  </div>
 </aside>
+
 <div class="content">
 <div id="view-overview">
-<div class="dashHead"><div><h2 id="welcomeName">Bienvenue</h2><small id="welcomeEmail" style="color:var(--muted)"></small></div><span id="memberStatus" class="status pending">Inactif</span></div>
-<div class="banner hidden" id="verifyBanner"><span>Votre adresse e-mail n'est pas encore vérifiée.</span><button class="btn soft" type="button" id="resendVerif">Renvoyer le lien</button><button class="btn soft" type="button" id="checkVerif">J'ai vérifié</button></div>
-<div class="kpis">
-<div class="kpi"><span>Statut</span><b id="kpiStatus">—</b></div>
-<div class="kpi"><span>Formations</span><b id="kpiCourses">0</b></div>
-<div class="kpi"><span>Demandes</span><b id="kpiPayments">0</b></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+    <div><h2 id="welcomeName" style="margin:0">Bienvenue</h2><small id="welcomeEmail" style="color:var(--muted)"></small></div>
+    <span id="memberStatus" class="status pending">Inactif</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Solde Disponible</span><b id="kpiBalance">0 F</b></div>
+    <div class="kpi"><span>Gains Cumulés</span><b id="kpiTotalGains">0 F</b></div>
+    <div class="kpi"><span>Mon Plan</span><b id="kpiPlan" style="font-size:16px">Aucun</b></div>
+    <div class="kpi"><span>Expiration</span><b id="kpiExpire" style="font-size:16px">—</b></div>
+  </div>
+  <div class="card">
+    <h3>Dernières activités</h3>
+    <div id="recentHistory" style="font-size:13px;color:var(--muted)">Aucune activité récente.</div>
+  </div>
 </div>
-<div class="card"><h3>Bienvenue</h3><p>Consultez votre statut et gérez votre adhésion.</p><button class="btn primary" style="margin-top:12px" data-goto="membership">Voir mon adhésion</button></div>
+
+<div id="view-plans" class="hidden">
+  <h2>Choisir un plan</h2>
+  <p style="color:var(--muted);margin-bottom:20px">Le montant sera déduit de votre portefeuille.</p>
+  <div id="memberPlans" class="grid3"></div>
 </div>
-<div id="view-membership" class="hidden"><h2>Mon adhésion</h2><div id="memberPlans" class="plans"></div><div class="card" style="margin-top:15px"><h3>Mes demandes</h3><div id="myPayments"></div></div></div>
-<div id="view-courses" class="hidden"><h2>Mes formations</h2><div id="memberCourses" class="grid3"></div></div>
-<div id="view-profile" class="hidden"><h2>Mon profil</h2><div class="card">
-<div class="field"><label>Nom</label><input id="profileName" maxlength="80"></div>
-<div class="field"><label>Téléphone</label><input id="profilePhone" maxlength="25"></div>
-<button class="btn primary" id="saveProfile">Enregistrer</button>
-<div id="profileMessage"></div>
-</div></div>
-<div id="view-admin" class="hidden"><div class="dashHead"><h2>Administration</h2><span class="status active">Admin</span></div>
-<div class="card"><h3>Configuration des offres</h3>
-<div id="adminPlans"></div>
-<button class="btn soft" id="addPlan" type="button" style="margin:6px 8px 10px 0">+ Ajouter une formule</button>
-<button class="btn primary" id="saveSettings">Enregistrer</button>
-<div id="settingsMessage"></div>
+
+<div id="view-wallet" class="hidden">
+  <h2>Mon Portefeuille</h2>
+  <div class="grid3" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h3>Dépôt (Recharger)</h3>
+      <form id="depositForm">
+        <div class="field"><label>Montant (FCFA)</label><input id="depAmount" type="number" required min="1000"></div>
+        <div class="field"><label>Référence Transaction</label><input id="depRef" required></div>
+        <div class="field"><label>Capture d'écran (JPG/PNG uniquement)</label><input id="depFile" type="file" accept="image/jpeg, image/png, image/webp" required></div>
+        <button class="btn primary" style="width:100%">Déclarer le dépôt</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Retrait</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">Retrait minimum : 1 950 FCFA.</p>
+      <form id="withdrawForm">
+        <div class="field"><label>Montant à retirer (FCFA)</label><input id="wdAmount" type="number" required min="1950"></div>
+        <div class="field"><label>Numéro Mobile Money</label><input id="wdPhone" required></div>
+        <button class="btn gold" style="width:100%;margin-top:10px">Demander le retrait</button>
+      </form>
+    </div>
+  </div>
 </div>
-<div class="card" style="margin-top:15px"><h3>Paiements à vérifier</h3><div id="adminPayments"></div></div>
-<div class="card" style="margin-top:15px"><h3>Publier une formation</h3>
-<div class="field"><label>Titre</label><input id="courseTitle" maxlength="100"></div>
-<div class="field"><label>Domaine</label><input id="courseCategory" maxlength="60"></div>
-<div class="field"><label>Description</label><textarea id="courseDescription" rows="3" maxlength="700"></textarea></div>
-<div class="field"><label>Modalité</label><select id="courseMode"><option>En ligne</option><option>En présentiel</option><option>Hybride</option></select></div>
-<button class="btn primary" id="publishCourse">Publier</button>
-<div id="courseMessage"></div>
+
+<div id="view-history" class="hidden"><h2>Historique des transactions</h2><div id="myHistory" class="tableWrap">Chargement...</div></div>
+
+<div id="view-referrals" class="hidden">
+  <h2>Mon Parrainage</h2>
+  <div class="card">
+    <h3>Mon lien de parrainage</h3>
+    <div style="display:flex;gap:10px">
+      <input id="refLink" type="text" readonly style="flex:1;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc">
+      <button class="btn primary" id="copyRefBtn">Copier</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px">⚠️ Vos commissions de parrainage ne seront activées que lorsque vos filleuls auront effectué leur premier dépôt validé par l'administration.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Filleuls Actifs (Niv 1)</span><b id="refCount1">0</b></div>
+    <div class="kpi"><span>Filleuls Actifs (Niv 2)</span><b id="refCount2">0</b></div>
+    <div class="kpi"><span>Filleuls Actifs (Niv 3)</span><b id="refCount3">0</b></div>
+  </div>
 </div>
+
+<div id="view-profile" class="hidden">
+  <h2>Mon profil</h2>
+  <div class="card">
+    <div class="field"><label>Nom</label><input id="profileName"></div>
+    <div class="field"><label>Téléphone (Mobile Money)</label><input id="profilePhone"></div>
+    <button class="btn primary" id="saveProfile">Enregistrer</button>
+  </div>
 </div>
+
+<div id="view-support" class="hidden">
+  <h2>Support Client</h2>
+  <div class="card">
+    <form id="supportForm">
+      <div class="field"><label>Sujet</label><input id="suppSubject" required></div>
+      <div class="field"><label>Message</label><textarea id="suppMsg" rows="4" required></textarea></div>
+      <button class="btn primary">Envoyer au support</button>
+    </form>
+  </div>
+</div>
+
+<!-- VUES ADMIN -->
+<div id="view-admin-dashboard" class="hidden">
+  <h2>Tableau de Bord Administrateur</h2>
+  <div class="alert">⚠️ Le script des gains quotidiens doit être exécuté manuellement <b>une seule fois par jour</b>.</div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+    <div><h3 style="margin:0">Moteur de Gains Quotidiens</h3><p style="font-size:13px;color:var(--muted);margin:5px 0 0 0" id="lastRunText">Dernière exécution : Jamais</p></div>
+    <button class="btn primary" id="runDailyGainsBtn">🚀 Exécuter les gains du jour</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Membres Totaux</span><b id="statUsers">0</b></div>
+    <div class="kpi"><span>Dépôts Validés</span><b id="statDeposits">0 F</b></div>
+    <div class="kpi"><span>Retraits Validés</span><b id="statWithdrawals">0 F</b></div>
+    <div class="kpi"><span>Gains Distribués</span><b id="statGains">0 F</b></div>
+  </div>
+  <div class="card"><canvas id="revenueChart" height="100"></canvas></div>
+</div>
+
+<div id="view-admin-users" class="hidden">
+  <h2>Gestion des Membres</h2>
+  <div class="tableWrap">
+    <table>
+      <thead><tr><th>Date</th><th>Nom</th><th>Email</th><th>Solde</th><th>Statut</th><th>Action</th></tr></thead>
+      <tbody id="adminUsersTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="view-admin-tx" class="hidden">
+  <h2>Valider les transactions</h2>
+  <div class="card">
+    <h3>Dépôts en attente</h3>
+    <div class="tableWrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Montant</th><th>Réf</th><th>Preuve</th><th>Actions</th></tr></thead><tbody id="adminDepositsTable"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>Retraits en attente</h3>
+    <div class="tableWrap"><table><thead><tr><th>Date</th><th>Membre</th><th>Montant</th><th>Numéro</th><th>Actions</th></tr></thead><tbody id="adminWithdrawalsTable"></tbody></table></div>
+  </div>
+</div>
+
+<div id="view-admin-tickets" class="hidden">
+  <h2>Messages Support</h2>
+  <div class="tableWrap"><table><thead><tr><th>Date</th><th>Email</th><th>Sujet</th><th>Message</th></tr></thead><tbody id="adminTicketsTable"></tbody></table></div>
+</div>
+
+<div id="view-admin-settings" class="hidden">
+  <h2>Configuration de la Plateforme</h2>
+  <div class="card">
+    <h3>Paramètres Généraux</h3>
+    <div class="field"><label>Annonce Page d'accueil (vide pour masquer)</label><input id="cfgAnnouncement"></div>
+    <div class="field"><label>Bonus d'inscription (FCFA)</label><input id="cfgSignupBonus" type="number"></div>
+    <div class="grid3">
+      <div class="field"><label>Commission Niv 1 (%)</label><input id="cfgRef1" type="number"></div>
+      <div class="field"><label>Commission Niv 2 (%)</label><input id="cfgRef2" type="number"></div>
+      <div class="field"><label>Commission Niv 3 (%)</label><input id="cfgRef3" type="number"></div>
+    </div>
+    <button class="btn primary" id="saveSettings">Enregistrer les paramètres</button>
+  </div>
+  <div class="card">
+    <h3>Configuration des Plans</h3>
+    <div id="adminPlansConfig"></div>
+    <button class="btn primary" id="savePlans" style="margin-top:15px">Mettre à jour les plans</button>
+  </div>
+</div>
+
 </div></div></div></div>
 
-<!-- ================= MODAL PREUVE ================= -->
-<div class="modal" id="proofModal"><div role="dialog" aria-modal="true" class="dialog">
-<div class="dialogHead"><h2>Preuve de paiement</h2><button class="x" aria-label="Fermer" data-close="proofModal">×</button></div>
-<p id="proofPlanInfo" style="color:var(--muted);font-size:13px"></p>
-<form id="proofForm">
-<input type="hidden" id="proofPlanId">
-<div class="field"><label>Nom du payeur</label><input id="payerName" required maxlength="100"></div>
-<div class="field"><label>Référence transaction</label><input id="transactionRef" maxlength="100"></div>
-<div class="field"><label>Numéro utilisé</label><input id="payerPhone" maxlength="25"></div>
-<div class="field"><label>Reçu (image, max 5 Mo)</label><input id="proofFile" type="file" accept="image/*" required></div>
-<img id="proofPreview" style="max-width:100%;max-height:220px;border-radius:10px;display:none" alt="Aperçu">
-<div id="proofMessage"></div>
-<button class="btn primary" id="proofSubmit" style="width:100%">Envoyer</button>
-</form>
-</div></div>
+<div class="toast" id="toast"></div>
 
-<div class="modal" id="proofViewModal"><div role="dialog" aria-modal="true" class="dialog">
-<div class="dialogHead"><h2>Preuve de paiement</h2><button class="x" aria-label="Fermer" data-close="proofViewModal">×</button></div>
-<img id="proofViewImg" alt="Preuve de paiement" style="max-width:100%;margin-top:14px;border-radius:10px">
-</div></div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<!-- ============================================================
-     FIREBASE SDK — UMD (fonctionne partout, y compris file://)
-     ============================================================ -->
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-
 <script>
-/* ============================================================
-   1. CONFIGURATION
-   ============================================================ */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDoolg4MYGpuRQBRfhrEygnqQmZdQdAnuo",
-  authDomain: "independance-financieres.firebaseapp.com",
-  projectId: "independance-financieres",
-  storageBucket: "independance-financieres.firebasestorage.app",
-  messagingSenderId: "491654353955",
-  appId: "1:491654353955:web:5be963f29ea37e0cb24d96"
-};
+const FIREBASE_CONFIG = { apiKey: "AIzaSyDoolg4MYGpuRQBRfhrEygnqQmZdQdAnuo", authDomain: "independance-financieres.firebaseapp.com", projectId: "independance-financieres", storageBucket: "independance-financieres.firebasestorage.app", messagingSenderId: "491654353955", appId: "1:491654353955:web:5be963f29ea37e0cb24d96" };
 const ADMIN_EMAIL = "franckadre7@gmail.com";
 
-/* ============================================================
-   2. LOGGER / DEBUG
-   ============================================================ */
-function log(type, msg){ console.log("[" + type + "] " + msg); }
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const state = { user:null, profile:null, isAdmin:false, settings:{}, history:[], unsubs:[], mode:"login", allUsers:[], allTx:[] };
+const $ = id => document.getElementById(id);
+const money = n => Number(n||0).toLocaleString("fr-FR");
+const formatDate = ts => ts ? ts.toDate().toLocaleDateString("fr-FR") : "—";
+const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){ $("toast").textContent=msg; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"),3500); }
+function showModal(id){ $(id).classList.add("show"); }
+function hideModal(id){ $(id).classList.remove("show"); }
 
-/* ============================================================
-   3. ÉTAT GLOBAL
-   ============================================================ */
-const state = {
-  auth: null, db: null, user: null, profile: null,
-  isAdmin: false, settings: {plans:[]},
-  courses: [], payments: [], unsubs: [], mode:"login", proofData:null,
-  signingUp:false, wantOpen:false, settingsLoaded:false, draftPlans:[], dirty:false
-};
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => hideModal(b.dataset.close));
 
-/* ============================================================
-   4. INITIALISATION FIREBASE
-   ============================================================ */
-let fbInitError = null;
-try{
-  const app = firebase.initializeApp(FIREBASE_CONFIG);
-  state.auth = firebase.auth();
-  state.db = firebase.firestore();
-  state.auth.languageCode = "fr";
-  log("OK", "Firebase initialisé. Project: " + FIREBASE_CONFIG.projectId);
-}catch(e){
-  fbInitError = e;
-  log("ERR", "Firebase init: " + e.message);
+// AUTHENTIFICATION
+function openAuth(mode="login"){
+  state.mode = mode;
+  $("loginTab").classList.toggle("active", mode==="login");
+  $("signupTab").classList.toggle("active", mode==="signup");
+  $("authTitle").textContent = mode==="login" ? "Connexion" : "Créer un compte";
+  $("nameField").classList.toggle("hidden", mode==="login");
+  $("refField").classList.toggle("hidden", mode==="login");
+  $("authSubmit").textContent = mode==="login" ? "Se connecter" : "S'inscrire";
+  showModal("authModal");
 }
-
-/* ============================================================
-   5. UTILITAIRES
-   ============================================================ */
-function $(id){ return document.getElementById(id); }
-function toast(msg, ms=3500){
-  const el = $("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(el._t);
-  el._t = setTimeout(()=>el.classList.remove("show"), ms);
-}
-function message(id, msg, type="ok"){
-  const el = $(id); if(!el) return;
-  el.className = "formMsg " + (type==="error"?"error":"ok");
-  el.setAttribute("role", "status");
-  el.textContent = msg;
-}
-function clearMessage(id){ const el=$(id); if(el){ el.className=""; el.textContent=""; } }
-function syncLock(){ document.body.classList.toggle("lock", !!document.querySelector(".modal.show")); }
-function showModal(id){ $(id).classList.add("show"); syncLock(); }
-function hideModal(id){ $(id).classList.remove("show"); syncLock(); }
-document.addEventListener("keydown", e => {
-  if(e.key !== "Escape") return;
-  const open = [...document.querySelectorAll(".modal.show")];
-  if(open.length) hideModal(open[open.length-1].id);
-});
-function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function money(n){ return Number(n||0).toLocaleString("fr-FR"); }
-function dateText(t){ try{ return t?.toDate ? t.toDate().toLocaleDateString("fr-FR") : ""; }catch{ return ""; } }
-function statusText(s){ return s==="approved"?"Validé":s==="rejected"?"Rejeté":s==="pending"?"En attente":"—"; }
-function friendly(e){
-  const c = e.code||"";
-  const map = {
-    "auth/email-already-in-use":"Cette adresse e-mail possède déjà un compte.",
-    "auth/invalid-email":"Adresse e-mail invalide.",
-    "auth/weak-password":"Mot de passe trop faible (8 caractères minimum).",
-    "auth/invalid-credential":"E-mail ou mot de passe incorrect.",
-    "auth/user-not-found":"Aucun compte pour cette adresse.",
-    "auth/wrong-password":"Mot de passe incorrect.",
-    "auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.",
-    "auth/network-request-failed":"Connexion Internet indisponible.",
-    "auth/operation-not-allowed":"La connexion par e-mail/mot de passe n'est pas activée. Activez-la dans Firebase Console → Authentication → Sign-in method.",
-    "permission-denied":"Action refusée par Firestore. Vérifiez les règles.",
-    "unavailable":"Service injoignable. Vérifiez votre connexion.",
-    "failed-precondition":"Configuration Firestore incomplète (index manquant)."
-  };
-  return map[c] || e.message || "Erreur inconnue.";
-}
-
-document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => hideModal(b.dataset.close)));
-document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) hideModal(m.id); }));
-$("year").textContent = new Date().getFullYear();
-
-/* ============================================================
-   6. AUTHENTIFICATION
-   ============================================================ */
-function openAuth(mode="login"){ setAuthMode(mode); showModal("authModal"); }
 $("loginOpen").onclick = () => openAuth("login");
 $("registerOpen").onclick = () => openAuth("signup");
 $("heroRegister").onclick = () => openAuth("signup");
-$("loginTab").onclick = () => setAuthMode("login");
-$("signupTab").onclick = () => setAuthMode("signup");
 
-function setAuthMode(mode){
-  state.mode = mode;
-  const signup = mode === "signup";
-  $("loginTab").classList.toggle("active", !signup);
-  $("signupTab").classList.toggle("active", signup);
-  $("authTitle").textContent = signup ? "Créer mon compte" : "Connexion";
-  $("nameField").classList.toggle("hidden", !signup);
-  $("displayName").required = signup;
-  $("authSubmit").textContent = signup ? "Créer mon compte" : "Se connecter";
-  $("password").setAttribute("minlength", signup ? 8 : 0);
-  $("password").autocomplete = signup ? "new-password" : "current-password";
-  $("forgotBtn").classList.toggle("hidden", signup);
-  clearMessage("authMessage");
-}
-
-$("authForm").addEventListener("submit", async e => {
+$("authForm").onsubmit = async (e) => {
   e.preventDefault();
-  if(!state.auth){ message("authMessage", "Firebase n'est pas initialisé.", "error"); return; }
-
-  const email = $("email").value.trim().toLowerCase();
-  const password = $("password").value;
+  const email = $("email").value.trim();
+  const pass = $("password").value;
   const name = $("displayName").value.trim();
+  const refCode = $("refCodeInput").value.trim().toUpperCase();
   $("authSubmit").disabled = true;
-  clearMessage("authMessage");
-
-  try{
+  
+  try {
     if(state.mode === "signup"){
-      if(name.length < 2){ throw new Error("Veuillez saisir votre nom complet."); }
-      state.signingUp = true;
-      const cred = await state.auth.createUserWithEmailAndPassword(email, password);
-      let profileOk = true;
-      try{ await cred.user.updateProfile({displayName: name}); }catch(e){ log("ERR", "updateProfile: " + e.message); }
-      try{ await cred.user.sendEmailVerification(); }catch(e){ log("ERR", "sendEmailVerification: " + e.message); }
-      try{
-        await state.db.collection("users").doc(cred.user.uid).set({
-          uid: cred.user.uid, name, email, phone: "",
-          role: "member", membershipStatus: "inactive",
-          referralCode: cred.user.uid.slice(0,8).toUpperCase(),
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      }catch(e){ profileOk = false; log("ERR", "Firestore profil: " + e.message); }
-      await state.auth.signOut();
-      setAuthMode("login");
-      $("email").value = email; $("password").value = "";
-      message("authMessage", profileOk
-        ? "Compte créé ! Vérifiez votre e-mail puis connectez-vous."
-        : "Compte créé. Votre profil sera finalisé à la première connexion. Vérifiez votre e-mail.");
+      let referredBy = null;
+      if(refCode) {
+        const refSnap = await db.collection("users").where("uid", "==", refCode).get();
+        if(refSnap.empty) throw new Error("Code de parrainage invalide.");
+        referredBy = refSnap.docs[0].id;
+      }
+
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await cred.user.updateProfile({ displayName: name });
+      
+      if(referredBy === cred.user.uid) {
+        await cred.user.delete();
+        throw new Error("Vous ne pouvez pas utiliser votre propre code.");
+      }
+
+      const role = email === ADMIN_EMAIL ? "admin" : "member";
+      
+      await db.collection("users").doc(cred.user.uid).set({
+        uid: cred.user.uid.slice(0,8).toUpperCase(), name, email, role, phone:"", balance: 0, totalGains: 0, activePlanId: null,
+        referredBy: referredBy, hasDeposited: false, status: "active", createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      if(state.settings.signupBonus > 0) {
+        await db.collection("users").doc(cred.user.uid).update({ balance: firebase.firestore.FieldValue.increment(state.settings.signupBonus) });
+      }
+      
+      hideModal("authModal");
+      toast("Compte créé avec succès !");
+      
     } else {
-      log("INFO", "Connexion: " + email);
-      state.wantOpen = true;
-      await state.auth.signInWithEmailAndPassword(email, password);
-      log("OK", "Connexion réussie");
+      await auth.signInWithEmailAndPassword(email, pass);
       hideModal("authModal");
     }
-  }catch(err){
-    state.wantOpen = false;
-    log("ERR", "Auth: " + (err.code||"") + " — " + err.message);
-    message("authMessage", friendly(err), "error");
-  }finally{
-    state.signingUp = false;
-    $("authSubmit").disabled = false;
+  } catch(err) { 
+    $("authMessage").textContent = err.message; 
+    $("authMessage").className = "formMsg error"; 
+  } finally { 
+    $("authSubmit").disabled = false; 
+  }
+};
+
+// SYNC & AUTO-INITIALISATION
+auth.onAuthStateChanged(async user => {
+  state.unsubs.forEach(fn => fn()); state.unsubs = [];
+  state.user = user;
+  if(!user) { state.profile=null; hideModal("appModal"); return; }
+
+  // 1. Profil Utilisateur
+  state.unsubs.push(db.collection("users").doc(user.uid).onSnapshot(doc => {
+    if(doc.exists){
+      state.profile = doc.data();
+      if(state.profile.status === "suspended") {
+        toast("Votre compte a été suspendu. Contactez le support.");
+        auth.signOut();
+        return;
+      }
+      state.isAdmin = (user.email === ADMIN_EMAIL);
+      $("adminMenu").classList.toggle("hidden", !state.isAdmin);
+      renderDashboard(); showModal("appModal");
+    }
+  }));
+
+  // 2. Paramètres de la plateforme (AUTO-CRÉATION pour l'admin)
+  state.unsubs.push(db.collection("settings").doc("public").onSnapshot(doc => {
+    if(doc.exists){
+      state.settings = doc.data();
+      if(!state.settings.plans) state.settings.plans = [];
+      renderPlans();
+      if(state.isAdmin) renderAdminSettings();
+      if(state.settings.announcement) { $("publicAnnouncement").textContent = state.settings.announcement; $("publicAnnouncement").classList.remove("hidden"); }
+      else { $("publicAnnouncement").classList.add("hidden"); }
+    } else {
+      // Si l'admin est connecté et que le document n'existe pas, on le crée
+      if(user.email === ADMIN_EMAIL) {
+        db.collection("settings").doc("public").set({
+          announcement: "Bienvenue sur INDÉPENDANCE FINANCIÈRE !",
+          signupBonus: 1000,
+          ref1: 5, ref2: 2, ref3: 1,
+          plans: [
+            { id: "p1", name: "Plan Starter", price: 3000, dailyGain: 750, durationDays: 120 },
+            { id: "p2", name: "Plan Business", price: 10000, dailyGain: 2500, durationDays: 120 },
+            { id: "p3", name: "Plan Premium", price: 30000, dailyGain: 7800, durationDays: 120 }
+          ],
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(() => toast("Paramètres initiaux générés avec succès."));
+      }
+    }
+  }));
+
+  // 3. Historique des transactions
+  state.unsubs.push(db.collection("transactions").where("userId", "==", user.uid).orderBy("createdAt", "desc").limit(50).onSnapshot(snap => {
+    state.history = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    renderHistory(); renderRecentHistory();
+  }));
+
+  // 4. Compteurs de parrainage (Filleuls ayant déposé)
+  state.unsubs.push(db.collection("users").where("referredBy", "==", user.uid).onSnapshot(snap => {
+    const activeGodchildren = snap.docs.filter(d => d.data().hasDeposited === true).length;
+    $("refCount1").textContent = activeGodchildren;
+  }));
+
+  // 5. Écouteurs Admin
+  if(user.email === ADMIN_EMAIL) {
+    state.unsubs.push(db.collection("users").onSnapshot(snap => { state.allUsers = snap.docs.map(d => ({id: d.id, ...d.data()})); renderAdminUsers(); }));
+    state.unsubs.push(db.collection("transactions").where("status", "==", "pending").onSnapshot(snap => renderAdminTransactions(snap.docs.map(d => ({id: d.id, ...d.data()})))));
+    state.unsubs.push(db.collection("transactions").where("status", "==", "approved").onSnapshot(snap => { state.allTx = snap.docs.map(d => ({id: d.id, ...d.data()})); updateAdminStats(); }));
+    state.unsubs.push(db.collection("support").orderBy("createdAt", "desc").limit(20).onSnapshot(snap => renderAdminTickets(snap.docs.map(d => ({id: d.id, ...d.data()})))));
+    
+    // Auto-création de la date de dernier gain si inexistant
+    db.collection("settings").doc("lastGainRun").get().then(doc => {
+      if(!doc.exists) db.collection("settings").doc("lastGainRun").set({ date: firebase.firestore.Timestamp.fromDate(new Date(0)) });
+    });
+    
+    state.unsubs.push(db.collection("settings").doc("lastGainRun").onSnapshot(doc => {
+      if(doc.exists && doc.data().date) $("lastRunText").textContent = "Dernière exécution : " + formatDate(doc.data().date);
+    }));
   }
 });
 
-$("forgotBtn").onclick = async () => {
-  const email = $("email").value.trim();
-  if(!email){ message("authMessage", "Saisissez d'abord votre e-mail.", "error"); return; }
-  try{
-    await state.auth.sendPasswordResetEmail(email);
-    message("authMessage", "Lien de réinitialisation envoyé.");
-    log("OK", "Reset email envoyé à " + email);
-  }catch(e){
-    log("ERR", "Reset: " + e.message);
-    message("authMessage", friendly(e), "error");
-  }
-};
-
-/* ============================================================
-   7. ÉTAT AUTHENTIFIÉ
-   ============================================================ */
-function updateNav(){
-  const on = !!state.user;
-  $("loginOpen").classList.toggle("hidden", on);
-  $("registerOpen").classList.toggle("hidden", on);
-  $("spaceOpen").classList.toggle("hidden", !on);
-  $("logoutNav").classList.toggle("hidden", !on);
-}
-
-function clearUserData(){
-  state.unsubs.forEach(fn => { try{ fn(); }catch{} });
-  state.unsubs = [];
-}
-
-async function loadUser(user, open){
-  clearUserData();
-  state.user = user;
-  const ref = state.db.collection("users").doc(user.uid);
-  let snap = await ref.get();
-  if(!snap.exists){
-    await ref.set({
-      uid: user.uid, name: user.displayName||"", email: user.email, phone:"",
-      role: "member", membershipStatus: "inactive",
-      referralCode: user.uid.slice(0,8).toUpperCase(),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    snap = await ref.get();
-  }
-  state.profile = snap.data();
-  state.isAdmin = !!user.emailVerified && (user.email||"").toLowerCase() === ADMIN_EMAIL.toLowerCase();
-  renderDashboard();
-  renderAdminSettings();
-  renderPlans();
-  updateNav();
-  if(open){ goView("overview"); showModal("appModal"); }
-  subscribeData();
-}
-
-if(state.auth){
-  state.auth.onAuthStateChanged(async user => {
-    if(state.signingUp) return;
-    if(!user){
-      clearUserData();
-      state.user = null; state.profile = null; state.isAdmin = false;
-      state.payments = []; state.dirty = false;
-      hideModal("appModal");
-      updateNav();
-      renderPlans();
-      return;
-    }
-    const open = state.wantOpen; state.wantOpen = false;
-    try{ await loadUser(user, open); }
-    catch(e){
-      log("ERR", "loadUser: " + e.message);
-      toast("Erreur de chargement du profil : " + friendly(e), 6000);
-    }
-  });
-}
-
-function subscribePublic(){
-  const db = state.db;
-  db.collection("settings").doc("public").onSnapshot(s => {
-    if(s.exists){
-      state.settings = {...state.settings, ...s.data()};
-      if(!Array.isArray(state.settings.plans)) state.settings.plans = [];
-    }
-    state.settingsLoaded = true;
-    renderPlans();
-    renderAdminSettings();
-  }, e => {
-    log("ERR", "settings: " + e.message);
-    $("publicPlans").innerHTML = '<div class="empty">Les formules sont momentanément indisponibles.</div>';
-  });
-  db.collection("courses").where("published","==",true).limit(50).onSnapshot(s => {
-    state.courses = s.docs.map(d => ({id: d.id, ...d.data()}))
-      .sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
-    renderCourses();
-  }, e => {
-    log("ERR", "courses: " + e.message);
-    $("publicCourses").innerHTML = '<div class="empty">Les formations sont momentanément indisponibles.</div>';
-  });
-}
-
-$("resendVerif").onclick = async () => {
-  try{ await state.user.sendEmailVerification(); toast("Lien de vérification envoyé."); }
-  catch(e){ toast(friendly(e)); }
-};
-$("checkVerif").onclick = async () => {
-  try{
-    await state.user.reload();
-    await state.user.getIdToken(true);
-    await loadUser(state.auth.currentUser, false);
-    toast(state.user.emailVerified ? "Adresse e-mail vérifiée." : "Adresse pas encore vérifiée.");
-  }catch(e){ toast(friendly(e)); }
-};
-
-/* ============================================================
-   8. ABONNEMENTS TEMPS RÉEL
-   ============================================================ */
-function subscribeData(){
-  const db = state.db, uid = state.user.uid;
-  const byDate = (a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0);
-
-  state.unsubs.push(db.collection("payments").where("userId","==",uid).limit(50).onSnapshot(s => {
-    state.payments = s.docs.map(d => ({id: d.id, ...d.data()})).sort(byDate);
-    renderPayments();
-    $("kpiPayments").textContent = state.payments.length;
-    renderPlans();
-  }, e => log("ERR", "payments: " + e.message)));
-
-  if(state.isAdmin){
-    state.unsubs.push(db.collection("payments").orderBy("createdAt","desc").limit(50).onSnapshot(s => {
-      renderAdminPayments(s.docs.map(d => ({id: d.id, ...d.data()})));
-    }, e => log("ERR", "admin payments: " + e.message)));
-  }
-}
-
-/* ============================================================
-   9. RENDUS
-   ============================================================ */
+// RENDERING
 function renderDashboard(){
-  const p = state.profile || {};
-  $("welcomeName").textContent = "Bonjour, " + (p.name || state.user.displayName || "membre");
-  $("welcomeEmail").textContent = state.user.email || "";
-  $("profileName").value = p.name || "";
-  $("profilePhone").value = p.phone || "";
-
-  const active = p.membershipStatus === "active" &&
-    p.membershipExpiresAt && p.membershipExpiresAt.toDate() > new Date();
-
-  $("memberStatus").textContent = active ? "Actif · jusqu'au " + dateText(p.membershipExpiresAt) : "Inactif";
-  $("memberStatus").className = "status " + (active ? "active" : "pending");
-  $("kpiStatus").textContent = active ? "Actif" : "Inactif";
-  $("adminNav").classList.toggle("hidden", !state.isAdmin);
-  $("appTitle").textContent = state.isAdmin ? "Administration" : "Mon espace";
-  $("verifyBanner").classList.toggle("hidden", !!state.user.emailVerified);
+  const p = state.profile; if(!p) return;
+  $("welcomeName").textContent = "Bonjour, " + (p.name || "Investisseur");
+  $("welcomeEmail").textContent = p.email;
+  $("kpiBalance").textContent = money(p.balance) + " F";
+  $("kpiTotalGains").textContent = money(p.totalGains) + " F";
+  $("refLink").value = window.location.origin + "?ref=" + p.uid;
+  
+  const isActive = p.activePlanId && p.membershipExpiresAt && p.membershipExpiresAt.toDate() > new Date();
+  $("memberStatus").textContent = isActive ? "Plan Actif" : "Inactif";
+  $("memberStatus").className = "status " + (isActive ? "approved" : "pending");
+  
+  if(isActive){ 
+    const plan = state.settings.plans.find(pl => pl.id === p.activePlanId); 
+    $("kpiPlan").textContent = plan?.name || "Plan Inconnu"; 
+    $("kpiExpire").textContent = formatDate(p.membershipExpiresAt); 
+  } else { 
+    $("kpiPlan").textContent = "Aucun"; 
+    $("kpiExpire").textContent = "—"; 
+  }
 }
 
 function renderPlans(){
-  if(!state.settingsLoaded) return;
   const plans = state.settings.plans || [];
-  if(!plans.length){
-    const html = '<div class="empty">Aucune offre configurée pour l\'instant.</div>';
-    $("publicPlans").innerHTML = html;
-    $("memberPlans").innerHTML = html;
-    return;
-  }
-  const active = state.profile?.membershipStatus === "active" &&
-    state.profile?.membershipExpiresAt?.toDate() > new Date();
-  const pending = state.payments.find(x => x.status === "pending");
-
-  const html = plans.map(p => {
-    let label = "Choisir", disabled = false, note = "";
-    if(active){ label = "Déjà actif"; disabled = true; }
-    else if(pending){ label = "Demande en cours"; disabled = true; note = "Une demande est déjà en attente."; }
-    else if(!p.link){ label = "Bientôt disponible"; disabled = true; note = state.isAdmin ? "Ajoutez le lien SasPay dans Administration." : ""; }
-
-    return `<article class="plan">
-      <h3>${esc(p.name)}</h3>
-      <div class="price">${money(p.price)} FCFA</div>
-      <p style="font-size:12px;color:var(--muted)">${esc(p.description||"Accès membre")}</p>
-      <p style="font-size:12px;color:var(--muted)">Durée : ${Number(p.durationDays)||30} jours</p>
-      ${note ? `<small style="display:block;color:var(--muted);margin:8px 0">${esc(note)}</small>` : ""}
-      <button class="btn primary choosePlan" data-plan="${esc(p.id)}" ${disabled?"disabled":""} style="width:100%;margin-top:10px">${label}</button>
-    </article>`;
-  }).join("");
-
-  $("publicPlans").innerHTML = html;
-  $("memberPlans").innerHTML = html;
-  document.querySelectorAll(".choosePlan").forEach(b => b.onclick = () => choosePlan(b.dataset.plan));
+  const html = plans.map(p => `<div class="card" style="text-align:center">
+      <h3 style="font-size:18px;margin-bottom:5px">${esc(p.name)}</h3>
+      <div style="font-size:28px;font-weight:800;color:var(--navy);margin:10px 0">${money(p.price)} F</div>
+      <div style="color:var(--green);font-weight:700;margin-bottom:5px">Gain : ${money(p.dailyGain)} F / jour</div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:15px">Durée : ${p.durationDays} jours</div>
+      <button class="btn primary buyPlanBtn" data-id="${p.id}" style="width:100%" ${state.profile?.activePlanId ? 'disabled' : ''}>Activer ce plan</button>
+    </div>`).join("");
+  $("publicPlans").innerHTML = html || "<p>Aucun plan disponible.</p>";
+  $("memberPlans").innerHTML = html || "<p>Aucun plan disponible.</p>";
+  document.querySelectorAll(".buyPlanBtn").forEach(b => b.onclick = () => buyPlan(b.dataset.id));
 }
 
-function choosePlan(id){
+function buyPlan(id){
   if(!state.user){ openAuth("signup"); return; }
-  const p = (state.settings.plans||[]).find(x => x.id === id);
-  if(!p) return;
-  if(!p.link){ toast("Formule indisponible."); return; }
-  if(!state.user.emailVerified){ toast("Vérifiez d'abord votre e-mail (voir Mon espace)."); return; }
-  if(state.profile?.membershipStatus === "active" && state.profile?.membershipExpiresAt?.toDate() > new Date()){
-    toast("Adhésion déjà active."); return;
+  if(!state.user.emailVerified) return toast("Veuillez vérifier votre adresse e-mail avant d'investir.");
+
+  const plan = state.settings.plans.find(p => p.id === id);
+  if(state.profile.balance < plan.price) return toast("Solde insuffisant.");
+  if(confirm(`Confirmer l'achat du plan ${plan.name} pour ${money(plan.price)} FCFA ?`)){
+    db.runTransaction(async tx => {
+      const userRef = db.collection("users").doc(state.user.uid);
+      const uDoc = await tx.get(userRef);
+      if(uDoc.data().balance < plan.price) throw new Error("Fonds insuffisants.");
+      const expires = new Date(Date.now() + (plan.durationDays * 86400000));
+      tx.update(userRef, { balance: firebase.firestore.FieldValue.increment(-plan.price), activePlanId: plan.id, membershipExpiresAt: firebase.firestore.Timestamp.fromDate(expires) });
+      tx.set(db.collection("transactions").doc(), { userId: state.user.uid, type: "achat_plan", amount: plan.price, status: "approved", label: "Achat Plan " + plan.name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }).then(() => toast("Plan activé !")).catch(e => toast(e.message));
   }
-  if(state.payments.find(x => x.status === "pending")){ toast("Demande déjà en attente."); return; }
-  if(!confirm("Vous allez être redirigé vers SasPay. Continuer ?")) return;
-  window.open(p.link, "_blank", "noopener,noreferrer");
-  $("proofPlanId").value = p.id;
-  $("proofPlanInfo").textContent = `Formule : ${p.name} — ${money(p.price)} FCFA`;
-  $("payerName").value = state.profile?.name || state.user.displayName || "";
-  showModal("proofModal");
 }
 
-$("proofFile").addEventListener("change", async () => {
-  const f = $("proofFile").files[0];
-  state.proofData = null;
-  $("proofPreview").style.display = "none";
-  if(!f) return;
-  if(!f.type.startsWith("image/")){ message("proofMessage","Image requise.","error"); return; }
-  if(f.size > 5*1024*1024){ message("proofMessage","Image trop lourde (max 5 Mo).","error"); return; }
-  try{
-    state.proofData = await compressImage(f);
-    $("proofPreview").src = state.proofData;
-    $("proofPreview").style.display = "block";
-    clearMessage("proofMessage");
-  }catch(e){ message("proofMessage","Image illisible.","error"); }
-});
-
-function compressImage(file){
-  return new Promise((resolve, reject) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      try{
-        const max = 1000, scale = Math.min(1, max/Math.max(img.width, img.height));
-        const c = document.createElement("canvas");
-        c.width = Math.round(img.width*scale);
-        c.height = Math.round(img.height*scale);
-        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-        URL.revokeObjectURL(url);
-        let q = .72, data = c.toDataURL("image/jpeg", q);
-        while(data.length > 300000 && q > .35){ q -= .08; data = c.toDataURL("image/jpeg", q); }
-        if(data.length > 330000) reject(new Error("Trop lourd"));
-        else resolve(data);
-      }catch(e){ reject(e); }
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image invalide")); };
-    img.src = url;
-  });
+function renderHistory(){
+  $("myHistory").innerHTML = state.history.length ? `<table><thead><tr><th>Date</th><th>Type</th><th>Détails</th><th>Montant</th><th>Statut</th></tr></thead><tbody>
+    ${state.history.map(t => `<tr><td>${formatDate(t.createdAt)}</td><td style="text-transform:capitalize">${t.type.replace('_', ' ')}</td><td>${esc(t.label || t.ref || '—')}</td>
+    <td style="font-weight:700;color:${t.type==='depot'||t.type==='commission'||t.type==='gain_quotidien'?'var(--green)':'var(--red)'}">${t.type==='depot'||t.type==='commission'||t.type==='gain_quotidien'?'+':'-'}${money(t.amount)} F</td>
+    <td><span class="status ${t.status}">${t.status}</span></td></tr>`).join("")}</tbody></table>` : "Aucune transaction.";
 }
 
-$("proofForm").addEventListener("submit", async e => {
+function renderRecentHistory(){
+  $("recentHistory").innerHTML = state.history.slice(0, 5).map(t => `
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9">
+      <div><b>${esc(t.label || t.type)}</b><br><small>${formatDate(t.createdAt)}</small></div>
+      <div style="font-weight:bold;color:${t.type==='depot'||t.type==='commission'||t.type==='gain_quotidien'?'var(--green)':'var(--red)'}">${money(t.amount)} F</div>
+    </div>`).join("") || "Aucune activité.";
+}
+
+// WALLET
+const fileToBase64 = file => new Promise((resolve, reject) => { const r = new FileReader(); r.readAsDataURL(file); r.onload = () => resolve(r.result); r.onerror = reject; });
+
+$("depositForm").onsubmit = async (e) => {
   e.preventDefault();
-  if(!state.user || !state.proofData){ message("proofMessage","Image manquante.","error"); return; }
-  const plan = (state.settings.plans||[]).find(p => p.id === $("proofPlanId").value);
-  if(!plan){ message("proofMessage","Formule introuvable.","error"); return; }
+  const amt = Number($("depAmount").value);
+  const file = $("depFile").files[0];
+  
+  if(!file) return toast("Ajoutez une capture.");
+  if(!file.type.startsWith('image/')) return toast("Le fichier doit être une image (JPG, PNG).");
+  
+  try {
+    const b64 = await fileToBase64(file);
+    await db.collection("transactions").add({ userId: state.user.uid, userEmail: state.user.email, userName: state.profile.name, type: "depot", amount: amt, ref: $("depRef").value, proofImage: b64, status: "pending", createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    toast("Dépôt déclaré. En attente de validation.");
+    $("depositForm").reset();
+  } catch(err) { toast(err.message); }
+};
 
-  $("proofSubmit").disabled = true;
-  try{
-    await state.db.collection("payments").add({
-      userId: state.user.uid, userEmail: state.user.email,
-      userName: $("payerName").value.trim(),
-      planId: plan.id, planName: plan.name,
-      amount: Number(plan.price), currency: "XOF",
-      transactionRef: $("transactionRef").value.trim(),
-      payerPhone: $("payerPhone").value.trim(),
-      proofImage: state.proofData,
-      status: "pending",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+$("withdrawForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const amt = Number($("wdAmount").value);
+  
+  if(!state.user.emailVerified) return toast("Veuillez vérifier votre adresse e-mail avant de retirer.");
+  if(amt < 1950) return toast("Le montant minimum de retrait est de 1 950 FCFA.");
+  if(state.profile.balance < amt) return toast("Solde insuffisant.");
+  
+  const pendingWd = state.history.find(t => t.type === "retrait" && t.status === "pending");
+  if(pendingWd) return toast("Vous avez déjà une demande de retrait en attente.");
+
+  if(!confirm("Demander le retrait de " + money(amt) + " F ?")) return;
+  
+  try {
+    await db.runTransaction(async tx => {
+      const uRef = db.collection("users").doc(state.user.uid);
+      const uDoc = await tx.get(uRef);
+      if(uDoc.data().balance < amt) throw new Error("Fonds insuffisants.");
+      
+      tx.update(uRef, { balance: firebase.firestore.FieldValue.increment(-amt) });
+      tx.set(db.collection("transactions").doc(), { userId: state.user.uid, userEmail: state.user.email, userName: state.profile.name, type: "retrait", amount: amt, phone: $("wdPhone").value, status: "pending", createdAt: firebase.firestore.FieldValue.serverTimestamp() });
     });
-    message("proofMessage","Preuve envoyée. En attente de validation.");
-    $("proofForm").reset();
-    $("proofPreview").style.display = "none";
-    state.proofData = null;
-    setTimeout(() => hideModal("proofModal"), 1200);
-    toast("Demande envoyée.");
-  }catch(err){
-    log("ERR", "proof submit: " + err.message);
-    message("proofMessage", friendly(err), "error");
-  }finally{
-    $("proofSubmit").disabled = false;
-  }
-});
+    toast("Demande de retrait envoyée. En attente de validation.");
+    $("withdrawForm").reset();
+  } catch(err) { toast(err.message); }
+};
 
-function renderPayments(){
-  $("myPayments").innerHTML = state.payments.length
-    ? state.payments.map(p => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
-        <b>${esc(p.planName||"Adhésion")} — ${money(p.amount)} F</b><br>
-        <span class="status ${esc(p.status)}">${statusText(p.status)}</span>
-        <small style="color:var(--muted);display:block">${dateText(p.createdAt)} ${p.adminNote?"• "+esc(p.adminNote):""}</small>
-      </div>`).join("")
-    : '<div class="empty">Aucune demande.</div>';
-}
-
-function renderCourses(){
-  const cards = state.courses.map(c => `<article class="card">
-    <h3>${esc(c.title)}</h3>
-    <p><b>${esc(c.category||"")}</b> — ${esc(c.mode||"")}</p>
-    <p>${esc(c.description||"")}</p>
-  </article>`).join("");
-  $("publicCourses").innerHTML = cards || '<div class="empty">Aucune formation publiée.</div>';
-  $("memberCourses").innerHTML = cards || '<div class="empty">Aucune formation publiée.</div>';
-  $("kpiCourses").textContent = state.courses.length;
-}
-
-function readPlans(){
-  return state.draftPlans.map((p,i) => {
-    const g = k => document.querySelector(`[data-planfield="${k}"][data-index="${i}"]`)?.value ?? "";
-    return {...p, name:g("name").trim(), price:Number(g("price")), durationDays:Number(g("durationDays")),
-      link:g("link").trim(), description:g("description").trim()};
-  });
-}
-
+// ADMIN RENDERING
 function renderAdminSettings(){
-  if(!state.isAdmin) return;
-  if(!state.dirty) state.draftPlans = (state.settings.plans || []).map(p => ({...p}));
-  const box = $("adminPlans");
-  box.innerHTML = state.draftPlans.length ? state.draftPlans.map((p,i) => `<div class="card" style="margin:10px 0;padding:14px">
-    <div class="field"><label>Nom</label><input data-planfield="name" data-index="${i}" value="${esc(p.name)}"></div>
-    <div class="field"><label>Prix (FCFA)</label><input type="number" min="0" data-planfield="price" data-index="${i}" value="${Number(p.price)||0}"></div>
-    <div class="field"><label>Durée (jours)</label><input type="number" min="1" data-planfield="durationDays" data-index="${i}" value="${Number(p.durationDays)||30}"></div>
-    <div class="field"><label>Lien SasPay (HTTPS)</label><input type="url" data-planfield="link" data-index="${i}" value="${esc(p.link||"")}"></div>
-    <div class="field"><label>Description</label><input data-planfield="description" data-index="${i}" value="${esc(p.description||"")}"></div>
-    <button class="btn danger" type="button" data-delplan="${i}">Supprimer cette formule</button>
-  </div>`).join("") : '<div class="empty">Aucune formule. Ajoutez-en une.</div>';
-  box.querySelectorAll("input").forEach(i => i.oninput = () => { state.dirty = true; });
-  box.querySelectorAll("[data-delplan]").forEach(b => b.onclick = () => {
-    state.draftPlans = readPlans();
-    state.draftPlans.splice(Number(b.dataset.delplan), 1);
-    state.dirty = true; renderAdminSettings();
-  });
+  $("cfgAnnouncement").value = state.settings.announcement || "";
+  $("cfgSignupBonus").value = state.settings.signupBonus || 0;
+  $("cfgRef1").value = state.settings.ref1 || 0; $("cfgRef2").value = state.settings.ref2 || 0; $("cfgRef3").value = state.settings.ref3 || 0;
+  $("adminPlansConfig").innerHTML = (state.settings.plans||[]).map((p, i) => `
+    <div style="background:#f8fafc;border:1px solid var(--line);padding:15px;margin-bottom:10px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px">
+      <div class="field"><label>Nom</label><input data-pf="name" data-i="${i}" value="${esc(p.name)}"></div>
+      <div class="field"><label>Prix</label><input type="number" data-pf="price" data-i="${i}" value="${p.price}"></div>
+      <div class="field"><label>Gain/j</label><input type="number" data-pf="dailyGain" data-i="${i}" value="${p.dailyGain}"></div>
+      <div class="field"><label>Durée (j)</label><input type="number" data-pf="durationDays" data-i="${i}" value="${p.durationDays}"></div>
+    </div>`).join("");
 }
 
-$("addPlan").onclick = () => {
-  state.draftPlans = readPlans();
-  state.draftPlans.push({id:"plan_" + Date.now(), name:"", price:0, durationDays:30, link:"", description:""});
-  state.dirty = true; renderAdminSettings();
-};
+function renderAdminUsers(){
+  $("adminUsersTable").innerHTML = state.allUsers.map(u => `<tr>
+    <td>${formatDate(u.createdAt)}</td><td><b>${esc(u.name)}</b></td><td>${esc(u.email)}</td>
+    <td style="font-weight:700;color:var(--green)">${money(u.balance)} F</td>
+    <td><span class="status ${u.status === 'suspended' ? 'rejected' : 'approved'}">${u.status === 'suspended' ? 'Suspendu' : 'Actif'}</span></td>
+    <td>
+      <button class="btn soft" style="padding:5px 10px;font-size:11px" onclick="editUserBalance('${u.id}', ${u.balance})">Solde</button>
+      <button class="btn ${u.status === 'suspended' ? 'primary' : 'danger'}" style="padding:5px 10px;font-size:11px" onclick="toggleUserStatus('${u.id}', '${u.status}')">${u.status === 'suspended' ? 'Réactiver' : 'Suspendre'}</button>
+    </td>
+  </tr>`).join("");
+}
 
-$("saveSettings").onclick = async () => {
-  if(!state.isAdmin) return;
-  const plans = readPlans();
-  if(plans.some(p => !p.name || !(p.price >= 0) || !(p.durationDays >= 1) || (p.link && !/^https:\/\//i.test(p.link)))){
-    return message("settingsMessage","Vérifiez les champs (nom obligatoire, liens HTTPS).","error");
-  }
-  try{
-    await state.db.collection("settings").doc("public").set({
-      plans, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, {merge:true});
-    state.dirty = false;
-    message("settingsMessage","Enregistré.");
-  }catch(e){
-    log("ERR", "saveSettings: " + e.message);
-    message("settingsMessage", friendly(e), "error");
+window.editUserBalance = async (userId, currentBalance) => {
+  const newBalance = prompt(`Solde actuel : ${currentBalance} FCFA.\nEntrez le nouveau solde :`, currentBalance);
+  if(newBalance !== null && !isNaN(newBalance)) {
+    await db.collection("users").doc(userId).update({ balance: Number(newBalance) });
+    toast("Solde mis à jour manuellement.");
   }
 };
 
-function renderAdminPayments(items){
-  if(!state.isAdmin) return;
-  const safe = v => (typeof v==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(v)) ? v : null;
-  $("adminPayments").innerHTML = items.length
-    ? `<div class="tableWrap"><table><thead><tr><th>Membre</th><th>Formule</th><th>Montant</th><th>Preuve</th><th>Statut</th><th>Action</th></tr></thead><tbody>
-      ${items.map(p => {
-        const src = safe(p.proofImage);
-        return `<tr>
-          <td>${esc(p.userName||p.userEmail)}<br><small>${esc(p.userEmail||"")}</small></td>
-          <td>${esc(p.planName||"")}</td>
-          <td>${money(p.amount)} F</td>
-          <td>${src ? `<button class="btn soft" data-proof="${esc(p.id)}">Voir</button>` : "—"}</td>
-          <td><span class="status ${esc(p.status)}">${statusText(p.status)}</span></td>
-          <td>${p.status==="pending" ? `<button class="btn primary" data-approve="${esc(p.id)}">Valider</button> <button class="btn danger" data-reject="${esc(p.id)}">Rejeter</button>` : "—"}</td>
-        </tr>`;
-      }).join("")}</tbody></table></div>`
-    : '<div class="empty">Aucune demande.</div>';
+window.toggleUserStatus = async (userId, currentStatus) => {
+  const newStatus = currentStatus === "suspended" ? "active" : "suspended";
+  await db.collection("users").doc(userId).update({ status: newStatus });
+  toast("Statut utilisateur modifié.");
+};
 
-  document.querySelectorAll("[data-proof]").forEach(b => b.onclick = () => {
-    const src = safe(items.find(x => x.id === b.dataset.proof)?.proofImage);
-    if(!src) return;
-    $("proofViewImg").src = src;
-    showModal("proofViewModal");
-  });
-  document.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => decidePayment(items.find(p => p.id === b.dataset.approve), "approved"));
-  document.querySelectorAll("[data-reject]").forEach(b => b.onclick = () => decidePayment(items.find(p => p.id === b.dataset.reject), "rejected"));
+function renderAdminTransactions(items){
+  const dep = items.filter(i => i.type === "depot"), wd = items.filter(i => i.type === "retrait");
+  $("adminDepositsTable").innerHTML = dep.length ? dep.map(p => `<tr><td>${formatDate(p.createdAt)}</td><td>${esc(p.userName)}</td><td style="font-weight:bold">${money(p.amount)} F</td><td>${esc(p.ref)}</td>
+    <td><button class="btn soft" onclick="window.open('${p.proofImage}', '_blank')">Voir</button></td>
+    <td><button class="btn primary" style="padding:6px 12px" onclick="decideTx('${p.id}', 'approved')">Valider</button> <button class="btn danger" style="padding:6px 12px" onclick="decideTx('${p.id}', 'rejected')">Rejeter</button></td></tr>`).join("") : "<tr><td colspan='6' style='text-align:center;color:var(--muted)'>Aucun dépôt.</td></tr>";
+  
+  $("adminWithdrawalsTable").innerHTML = wd.length ? wd.map(p => `<tr><td>${formatDate(p.createdAt)}</td><td>${esc(p.userName)}</td><td style="font-weight:bold;color:var(--red)">${money(p.amount)} F</td><td>${esc(p.phone)}</td>
+    <td><button class="btn primary" style="padding:6px 12px" onclick="decideTx('${p.id}', 'approved')">Marquer Payé</button> <button class="btn danger" style="padding:6px 12px" onclick="decideTx('${p.id}', 'rejected')">Rejeter</button></td></tr>`).join("") : "<tr><td colspan='5' style='text-align:center;color:var(--muted)'>Aucun retrait.</td></tr>";
 }
 
-async function decidePayment(p, status){
-  if(!p || !state.isAdmin || !state.user) return;
-  let note = "";
-  if(status === "rejected"){
-    note = prompt("Motif du rejet :") || "";
-    if(!note.trim()) return toast("Motif obligatoire.");
-  } else if(!confirm("Transaction vérifiée dans SasPay ?")) return;
+function renderAdminTickets(tickets){
+  $("adminTicketsTable").innerHTML = tickets.length ? tickets.map(t => `<tr><td>${formatDate(t.createdAt)}</td><td>${esc(t.email)}</td><td><b>${esc(t.subject)}</b></td><td>${esc(t.message)}</td></tr>`).join("") : "<tr><td colspan='4' style='text-align:center;color:var(--muted)'>Aucun message.</td></tr>";
+}
 
-  try{
-    await state.db.runTransaction(async tx => {
-      const payRef = state.db.collection("payments").doc(p.id);
-      const paySnap = await tx.get(payRef);
-      if(!paySnap.exists) throw new Error("Paiement introuvable.");
-      if(paySnap.data().status !== "pending") throw new Error("Déjà traité.");
-      tx.update(payRef, {status, adminNote:note, reviewedAt: firebase.firestore.FieldValue.serverTimestamp(), reviewedBy: state.user.email});
-      if(status === "approved"){
-        const days = Number((state.settings.plans||[]).find(x => x.id === p.planId)?.durationDays) || 30;
-        const expires = firebase.firestore.Timestamp.fromDate(new Date(Date.now() + days*86400000));
-        tx.update(state.db.collection("users").doc(p.userId), {
-          membershipStatus: "active", membershipExpiresAt: expires,
-          lastPaymentId: p.id, lastPaymentReviewAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      } else {
-        tx.update(state.db.collection("users").doc(p.userId), {lastPaymentReviewAt: firebase.firestore.FieldValue.serverTimestamp()});
+let statsChart = null;
+function updateAdminStats(){
+  let dep = 0, wd = 0, gains = 0;
+  const last7Days = {};
+  for(let i=6; i>=0; i--) { const d = new Date(); d.setDate(d.getDate() - i); last7Days[d.toLocaleDateString("fr-FR")] = 0; }
+
+  state.allTx.forEach(t => {
+    if(t.type === "depot") {
+      dep += t.amount;
+      if(t.createdAt) {
+        const dStr = t.createdAt.toDate().toLocaleDateString("fr-FR");
+        if(last7Days[dStr] !== undefined) last7Days[dStr] += t.amount;
+      }
+    }
+    if(t.type === "retrait") wd += t.amount;
+    if(t.type === "gain_quotidien") gains += t.amount;
+  });
+  
+  $("statDeposits").textContent = money(dep) + " F"; $("statWithdrawals").textContent = money(wd) + " F"; $("statGains").textContent = money(gains) + " F";
+  $("statUsers").textContent = state.allUsers.length;
+  
+  if(!statsChart) {
+    const ctx = $("revenueChart").getContext('2d');
+    statsChart = new Chart(ctx, { type: 'bar', data: { labels: Object.keys(last7Days), datasets: [{ label: 'Dépôts (F)', data: Object.values(last7Days), backgroundColor: '#3b82f6' }] }, options: { responsive: true, maintainAspectRatio: false } });
+  } else {
+    statsChart.data.labels = Object.keys(last7Days);
+    statsChart.data.datasets[0].data = Object.values(last7Days);
+    statsChart.update();
+  }
+}
+
+// MOTEUR DE GAINS QUOTIDIENS
+$("runDailyGainsBtn").onclick = async () => {
+  if($("runDailyGainsBtn").disabled) return;
+  
+  if(!confirm("Distribuer les gains à tous les plans actifs pour la journée ? Cette action ne peut être faite qu'une fois par jour.")) return;
+  
+  $("runDailyGainsBtn").disabled = true; $("runDailyGainsBtn").textContent = "Traitement...";
+  try {
+    const now = new Date();
+    const lastRunRef = db.collection("settings").doc("lastGainRun");
+    const lastRunDoc = await lastRunRef.get();
+    if(lastRunDoc.exists) {
+      const lastRunDate = lastRunDoc.data().date.toDate();
+      if(lastRunDate.toDateString() === now.toDateString()) {
+        throw new Error("Les gains ont déjà été distribués aujourd'hui.");
+      }
+    }
+
+    const snapshot = await db.collection("users").get();
+    let count = 0;
+    const batch = db.batch();
+    
+    snapshot.forEach(doc => {
+      const u = doc.data();
+      if(u.activePlanId && u.membershipExpiresAt && u.membershipExpiresAt.toDate() > now && u.status !== 'suspended') {
+        const plan = state.settings.plans.find(p => p.id === u.activePlanId);
+        if(plan && plan.dailyGain > 0) {
+          const gain = plan.dailyGain;
+          batch.update(doc.ref, { balance: firebase.firestore.FieldValue.increment(gain), totalGains: firebase.firestore.FieldValue.increment(gain) });
+          const txRef = db.collection("transactions").doc();
+          batch.set(txRef, { userId: doc.id, type: "gain_quotidien", amount: gain, status: "approved", label: "Gain quotidien - " + plan.name, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          count++;
+        }
       }
     });
-    toast(status==="approved" ? "Validé et activé." : "Rejeté.");
-  }catch(e){
-    log("ERR", "decidePayment: " + e.message);
-    toast("Erreur : " + friendly(e));
+    
+    batch.set(lastRunRef, { date: firebase.firestore.Timestamp.fromDate(now) });
+    await batch.commit();
+    toast(`Succès : Gains distribués à ${count} membres.`);
+  } catch(e) { toast("Erreur : " + e.message); } finally {
+    $("runDailyGainsBtn").disabled = false; $("runDailyGainsBtn").textContent = "🚀 Exécuter les gains du jour";
   }
-}
+};
 
-$("publishCourse").onclick = async () => {
-  if(!state.isAdmin) return;
-  const title = $("courseTitle").value.trim();
-  const category = $("courseCategory").value.trim();
-  const description = $("courseDescription").value.trim();
-  const mode = $("courseMode").value;
-  if(!title) return message("courseMessage","Titre obligatoire.","error");
-  try{
-    await state.db.collection("courses").add({
-      title, category, description, mode, published: true,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(), createdBy: state.user.uid
+// VALIDATION DEPOTS/RETRAITS
+window.decideTx = async (txId, action) => {
+  if(!confirm("Confirmer cette action ?")) return;
+  const txRef = db.collection("transactions").doc(txId);
+  try {
+    await db.runTransaction(async (tRunner) => {
+      const txDoc = await tRunner.get(txRef);
+      if(!txDoc.exists || txDoc.data().status !== "pending") throw new Error("Déjà traité ou introuvable.");
+      const t = txDoc.data();
+      tRunner.update(txRef, { status: action, reviewedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      
+      if(action === "approved") {
+        if(t.type === "depot") {
+          tRunner.update(db.collection("users").doc(t.userId), { 
+            balance: firebase.firestore.FieldValue.increment(t.amount),
+            hasDeposited: true 
+          });
+          
+          const uDoc = await tRunner.get(db.collection("users").doc(t.userId));
+          let currentRef = uDoc.data().referredBy;
+          
+          for(let level = 1; level <= 3; level++) {
+            if(!currentRef) break;
+            const pDoc = await tRunner.get(db.collection("users").doc(currentRef));
+            if(!pDoc.exists) break;
+            
+            const commRate = state.settings["ref"+level] || 0;
+            if(commRate > 0) {
+              const commAmt = t.amount * (commRate / 100);
+              tRunner.update(db.collection("users").doc(currentRef), { balance: firebase.firestore.FieldValue.increment(commAmt) });
+              tRunner.set(db.collection("transactions").doc(), { userId: currentRef, type: "commission", amount: commAmt, status: "approved", label: `Commission Niv ${level} (${uDoc.data().name})`, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+            }
+            currentRef = pDoc.data().referredBy;
+          }
+        }
+      } else if(action === "rejected") {
+        if(t.type === "retrait") tRunner.update(db.collection("users").doc(t.userId), { balance: firebase.firestore.FieldValue.increment(t.amount) });
+      }
     });
-    $("courseTitle").value = $("courseCategory").value = $("courseDescription").value = "";
-    message("courseMessage","Publié.");
-  }catch(e){
-    log("ERR", "publishCourse: " + e.message);
-    message("courseMessage", friendly(e), "error");
-  }
+    toast("Action effectuée.");
+  } catch(e) { toast(e.message); }
 };
 
-$("saveProfile").onclick = async () => {
-  const name = $("profileName").value.trim();
-  const phone = $("profilePhone").value.trim();
-  if(name.length < 2) return message("profileMessage","Nom trop court.","error");
-  try{
-    await state.db.collection("users").doc(state.user.uid).update({name, phone});
-    state.profile = {...state.profile, name, phone};
-    $("welcomeName").textContent = "Bonjour, " + name;
-    message("profileMessage","Enregistré.");
-  }catch(e){
-    message("profileMessage", friendly(e), "error");
-  }
+// SAVE
+$("saveSettings").onclick = async () => {
+  await db.collection("settings").doc("public").set({ announcement: $("cfgAnnouncement").value, signupBonus: Number($("cfgSignupBonus").value)||0, ref1: Number($("cfgRef1").value)||0, ref2: Number($("cfgRef2").value)||0, ref3: Number($("cfgRef3").value)||0 }, { merge: true });
+  toast("Paramètres sauvegardés.");
+};
+$("savePlans").onclick = async () => {
+  const plans = (state.settings.plans||[]).map((p, i) => { const get = k => document.querySelector(`[data-pf="${k}"][data-i="${i}"]`).value; return { id: p.id, name: get("name"), price: Number(get("price")), dailyGain: Number(get("dailyGain")), durationDays: Number(get("durationDays")) }; });
+  await db.collection("settings").doc("public").update({ plans });
+  toast("Plans mis à jour.");
 };
 
-$("logoutBtn").onclick = async () => {
-  await state.auth.signOut();
-  toast("Déconnecté.");
-};
+// UTILS & NAV
+$("logoutBtn").onclick = () => auth.signOut().then(() => { toast("Déconnecté"); location.reload(); });
+$("copyRefBtn").onclick = () => { $("refLink").select(); document.execCommand("copy"); toast("Lien copié !"); };
+$("saveProfile").onclick = async () => { await db.collection("users").doc(state.user.uid).update({ name: $("profileName").value, phone: $("profilePhone").value }); toast("Profil mis à jour."); };
+$("supportForm").onsubmit = async (e) => { e.preventDefault(); await db.collection("support").add({ userId: state.user.uid, email: state.user.email, subject: $("suppSubject").value, message: $("suppMsg").value, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); toast("Message envoyé."); $("supportForm").reset(); };
 
-$("logoutNav").onclick = $("logoutBtn").onclick;
-$("spaceOpen").onclick = () => showModal("appModal");
+document.querySelectorAll("#sideNav [data-view]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#sideNav [data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === b.dataset.view));
+    ["overview", "plans", "wallet", "history", "referrals", "profile", "support", "admin-dashboard", "admin-users", "admin-tx", "admin-tickets", "admin-settings"].forEach(v => $("view-" + v).classList.toggle("hidden", v !== b.dataset.view));
+  };
+});
 
-document.querySelectorAll("#sideNav [data-view]").forEach(b => b.onclick = () => goView(b.dataset.view));
-document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => goView(b.dataset.goto));
-
-function goView(v){
-  if(v==="admin" && !state.isAdmin) return toast("Réservé à l'admin.");
-  document.querySelectorAll("#sideNav [data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-  ["overview","membership","courses","profile","admin"].forEach(k => $("view-"+k).classList.toggle("hidden", k !== v));
-  if(v==="membership") renderPlans();
-}
-
-/* ============================================================
-   10. FIN — Message d'état
-   ============================================================ */
-if(fbInitError){
-  toast("Service momentanément indisponible. Rechargez la page.", 10000);
-} else {
-  subscribePublic();
-}
+const urlParams = new URLSearchParams(window.location.search);
+if(urlParams.get('ref')) { openAuth('signup'); $("refCodeInput").value = urlParams.get('ref'); }
 </script>
 </body></html>
